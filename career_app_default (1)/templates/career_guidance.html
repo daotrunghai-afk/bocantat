@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hướng nghiệp 360 - Glass UI</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: rgba(0, 122, 255, 0.8);
+        --secondary-color: rgba(52, 199, 89, 0.8);
+        --text-primary: rgba(255, 255, 255, 0.9);
+        --text-secondary: rgba(255, 255, 255, 0.7);
+        --blur-amount: 10px;
+        --glass-bg: rgba(255, 255, 255, 0.15);
+        --glass-border: rgba(255, 255, 255, 0.2);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: url("https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80")
+          no-repeat center center fixed;
+        background-size: cover;
+        color: var(--text-primary);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: -1;
+      }
+
+      /* Thanh điều hướng */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background-color: rgba(0, 30, 60, 0.8);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #4fc3f7;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #4fc3f7;
+        transform: translateY(-2px);
+      }
+
+      .main-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+
+      .nav-links a.active {
+        color: #4fc3f7;
+      }
+
+      .nav-links a.active::after {
+        width: 100%;
+        background-color: #4fc3f7;
+      }
+      .account-section {
+        position: relative;
+      }
+
+      .account-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .account-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .account-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #4fc3f7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .account-dropdown {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        width: 220px;
+        overflow: hidden;
+        display: none;
+        z-index: 100;
+      }
+
+      .account-section:hover .account-dropdown {
+        display: block;
+      }
+
+      .account-dropdown a {
+        display: block;
+        padding: 12px 20px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .account-dropdown a:hover {
+        background: #f5f5f5;
+        color: #4fc3f7;
+      }
+
+      .account-dropdown a i {
+        margin-right: 10px;
+        color: #666;
+      }
+
+      /* Header */
+      .main-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px;
+        background: var(--glass-bg);
+        border-radius: 20px;
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(var(--blur-amount));
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .main-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .main-header p {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* Progress bar */
+      .progress-container {
+        margin-bottom: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        height: 8px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        width: 0%;
+        transition: width 0.5s ease;
+      }
+
+      /* Form câu hỏi */
+      .question-form {
+        background: var(--glass-bg);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        margin-bottom: 3rem;
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(var(--blur-amount));
+      }
+
+      .question-form h2 {
+        color: white;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--glass-border);
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 600;
+      }
+
+      .question-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 1px solid var(--glass-border);
+        transition: all 0.3s ease;
+      }
+
+      .question-card:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+      }
+
+      .question-text {
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      .option-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .option-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+      }
+
+      .option-item:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateX(5px);
+      }
+
+      .option-item.selected {
+        background: rgba(0, 122, 255, 0.3);
+        border: 1px solid rgba(0, 122, 255, 0.5);
+      }
+
+      .option-radio {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        margin-right: 15px;
+        position: relative;
+        transition: all 0.2s ease;
+      }
+
+      .option-radio:checked {
+        border-color: var(--primary-color);
+      }
+
+      .option-radio:checked::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        top: 2px;
+        left: 2px;
+      }
+
+      .option-label {
+        font-size: 1rem;
+        flex: 1;
+      }
+
+      /* Nút bấm */
+      .btn-group {
+        margin: 2rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-glass {
+        flex: 1;
+        min-width: 200px;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 500;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--glass-border);
+      }
+
+      .btn-glass:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn-primary {
+        background: var(--primary-color);
+      }
+
+      .btn-primary:hover {
+        background: rgba(0, 122, 255, 0.9);
+      }
+
+      /* Textarea */
+      .additional-info {
+        margin-top: 30px;
+      }
+
+      .additional-info label {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+
+      .additional-info textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid var(--glass-border);
+        background: rgba(255, 255, 255, 0.1);
+        font-family: inherit;
+        font-size: 1rem;
+        resize: vertical;
+        color: white;
+        backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+      }
+
+      .additional-info textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+      }
+
+      .additional-info textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          padding: 15px;
+          gap: 15px;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          gap: 10px;
+          width: 100%;
+        }
+
+        .nav-links a {
+          text-align: center;
+          padding: 10px;
+        }
+
+        .main-header {
+          padding: 20px 15px;
+        }
+
+        .main-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .question-form {
+          padding: 1.5rem;
+        }
+
+        .btn-glass {
+          min-width: 100%;
+        }
+
+        :root {
+          --blur-amount: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Thanh điều hướng -->
+    <nav class="navbar">
+      <div class="logo">HUONGNGHIEP 360</div>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Trang chủ</a>
+        <a href="{{ url_for('dashboard') }}">Giới Thiệu</a>
+        <a href="{{ url_for('career_guidance1') }}" class="active"
+          >Định hướng nghề nghiệp</a
+        >
+        <a href="{{ url_for('video') }}">Video hướng nghiệp</a>
+        <a href="{{ url_for('course') }}">Khoá học hướng nghiệp</a>
+
+        <!-- Phần tài khoản -->
+        <div class="account-section">
+          <div class="account-btn">
+            <div class="account-icon">
+              <i class="fas fa-user" style="color: white; font-size: 12px"></i>
+            </div>
+            <span>Tài khoản</span>
+          </div>
+          <div class="account-dropdown">
+            <a href="{{ url_for('register') }}"
+              ><i class="fas fa-user-plus"></i> Đăng ký tài khoản mới
+            </a>
+            <a href="{{ url_for('index') }}"
+              ><i class="fas fa-sign-out-alt"></i> Đăng xuất</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-container">
+      <header class="main-header">
+        <h1>Khám phá nghề nghiệp phù hợp</h1>
+        <p>
+          Trả lời các câu hỏi dưới đây để nhận dự đoán chính xác nhất về nghề
+          nghiệp tương lai của bạn
+        </p>
+      </header>
+
+      <!-- Thanh tiến trình -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- Form câu hỏi -->
+      <div class="question-form">
+        <h2>
+          <i class="fas fa-question-circle"></i> Trắc nghiệm tính cách nghề
+          nghiệp
+        </h2>
+        <form
+          method="POST"
+          action="{{ url_for('career_guidance') }}"
+          id="careerForm"
+        >
+          <!-- Câu hỏi 1 -->
+          <div class="question-card" id="q1-container">
+            <div class="question-text">1. Tại một buổi tiệc, bạn thường:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q1" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Giao tiếp với nhiều người, kể cả người lạ</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q1" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Chỉ giao tiếp với một số ít người quen biết</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 2 -->
+          <div class="question-card" id="q2-container">
+            <div class="question-text">2. Bạn nhận thấy mình là người:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q2" class="option-radio" value="a" />
+                <span class="option-label">Thực tế và logic</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q2" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Sáng tạo và giàu trí tưởng tượng</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 3 -->
+          <div class="question-card" id="q3-container">
+            <div class="question-text">
+              3. Điều gì làm bạn cảm thấy không thoải mái hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q3" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Đầu óc luôn mơ mộng, không thực tế</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q3" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Cuộc sống quá đơn điệu và không có gì mới mẻ</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 4 -->
+          <div class="question-card" id="q4-container">
+            <div class="question-text">4. Bạn thường bị ấn tượng bởi:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q4" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Các nguyên tắc và quy định rõ ràng</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q4" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Những cảm xúc và giá trị cá nhân</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 5 -->
+          <div class="question-card" id="q5-container">
+            <div class="question-text">
+              5. Khi đưa ra quyết định, bạn thường dựa vào:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q5" class="option-radio" value="a" />
+                <span class="option-label">Lý lẽ và sự thuyết phục</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q5" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Sự đồng cảm và cảm nhận cá nhân</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 6 -->
+          <div class="question-card" id="q6-container">
+            <div class="question-text">
+              6. Bạn thích làm việc theo kiểu nào nhiều hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q6" class="option-radio" value="a" />
+                <span class="option-label">Theo đúng thời hạn và kế hoạch</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q6" class="option-radio" value="b" />
+                <span class="option-label">Linh hoạt và tùy hứng</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 7 -->
+          <div class="question-card" id="q7-container">
+            <div class="question-text">
+              7. Bạn có khuynh hướng đưa ra các lựa chọn:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q7" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Rất cẩn thận và cân nhắc kỹ lưỡng</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q7" class="option-radio" value="b" />
+                <span class="option-label">Theo cảm nhận và trực giác</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 8 -->
+          <div class="question-card" id="q8-container">
+            <div class="question-text">8. Tại các bữa tiệc, bạn thường:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q8" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Ở lại tới cùng và cảm thấy càng lúc càng hào hứng</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q8" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Ra về sớm vì cảm thấy mệt mỏi dần</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 9 -->
+          <div class="question-card" id="q9-container">
+            <div class="question-text">
+              9. Kiểu người nào sẽ thu hút bạn hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q9" class="option-radio" value="a" />
+                <span class="option-label">Người thực tế và có lý lẽ</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q9" class="option-radio" value="b" />
+                <span class="option-label">Người giàu trí tưởng tượng</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 10 -->
+          <div class="question-card" id="q10-container">
+            <div class="question-text">
+              10. Điều nào khiến bạn thấy thích thú hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q10" class="option-radio" value="a" />
+                <span class="option-label">Những điều thực tế và cụ thể</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q10" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Những ý tưởng khả thi và sáng tạo</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 11 -->
+          <div class="question-card" id="q11-container">
+            <div class="question-text">
+              11. Khi đánh giá người khác, bạn thường dựa vào điều gì?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q11" class="option-radio" value="a" />
+                <span class="option-label">Luật lệ và nguyên tắc</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q11" class="option-radio" value="b" />
+                <span class="option-label">Hoàn cảnh và tình huống cụ thể</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 12 -->
+          <div class="question-card" id="q12-container">
+            <div class="question-text">
+              12. Khi tiếp xúc với người khác, bạn nghiêng về hướng nào hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q12" class="option-radio" value="a" />
+                <span class="option-label">Tiếp cận khách quan và logic</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q12" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Tiếp cận dựa trên trải nghiệm cá nhân</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 13 -->
+          <div class="question-card" id="q13-container">
+            <div class="question-text">
+              13. Phong cách của bạn nghiêng về hướng nào hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q13" class="option-radio" value="a" />
+                <span class="option-label">Đúng giờ và nghiêm túc</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q13" class="option-radio" value="b" />
+                <span class="option-label">Nhàn nhã và thoải mái</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 14 -->
+          <div class="question-card" id="q14-container">
+            <div class="question-text">
+              14. Bạn cảm thấy không thoải mái khi có những việc:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q14" class="option-radio" value="a" />
+                <span class="option-label">Chưa hoàn thiện và còn dang dở</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q14" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Đã quá hoàn thiện và không còn gì để cải thiện</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 15 -->
+          <div class="question-card" id="q15-container">
+            <div class="question-text">
+              15. Trong các mối quan hệ xã hội, bạn thường:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q15" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Luôn nắm bắt kịp thời thông tin về mọi người</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q15" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Thường biết thông tin sau những người khác</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 16 -->
+          <div class="question-card" id="q16-container">
+            <div class="question-text">
+              16. Với công việc thông thường, bạn nghiêng về cách:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q16" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Làm theo cách thông thường và truyền thống</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q16" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Làm theo cách riêng và sáng tạo</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 17 -->
+          <div class="question-card" id="q17-container">
+            <div class="question-text">17. Các nhà văn nên:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q17" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Viết những gì họ nghĩ một cách chân thật</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q17" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Diễn đạt bằng cách so sánh và liên tưởng</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 18 -->
+          <div class="question-card" id="q18-container">
+            <div class="question-text">18. Điều gì lôi cuốn bạn hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q18" class="option-radio" value="a" />
+                <span class="option-label">Tính nhất quán trong tư duy</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q18" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Sự hòa hợp trong các mối quan hệ</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 19 -->
+          <div class="question-card" id="q19-container">
+            <div class="question-text">
+              19. Bạn cảm thấy thoải mái hơn khi đưa ra:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q19" class="option-radio" value="a" />
+                <span class="option-label">Nhận xét logic và khách quan</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q19" class="option-radio" value="b" />
+                <span class="option-label">Nhận xét có ý nghĩa và cảm xúc</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 20 -->
+          <div class="question-card" id="q20-container">
+            <div class="question-text">20. Bạn thích những điều:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q20" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Được sắp xếp và quyết định trước</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q20" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Chưa xác định và có thể thay đổi</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 21 -->
+          <div class="question-card" id="q21-container">
+            <div class="question-text">21. Bạn tự thấy mình:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q21" class="option-radio" value="a" />
+                <span class="option-label">Nghiêm túc và quyết đoán</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q21" class="option-radio" value="b" />
+                <span class="option-label">Dễ gần và thoải mái</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 22 -->
+          <div class="question-card" id="q22-container">
+            <div class="question-text">22. Khi nói chuyện điện thoại, bạn:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q22" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Gọi bình thường không cần chuẩn bị trước</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q22" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Chuẩn bị trước những điều sẽ nói</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 23 -->
+          <div class="question-card" id="q23-container">
+            <div class="question-text">23. Bạn nghĩ sự kiện thực tế:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q23" class="option-radio" value="a" />
+                <span class="option-label">Tự nó giải thích cho chính nó</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q23" class="option-radio" value="b" />
+                <span class="option-label">Là bằng chứng cho các quy luật</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 24 -->
+          <div class="question-card" id="q24-container">
+            <div class="question-text">24. Những người có tầm nhìn xa:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q24" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Thường gây khó chịu cho người khác</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q24" class="option-radio" value="b" />
+                <span class="option-label">Khá thú vị và đáng học hỏi</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 25 -->
+          <div class="question-card" id="q25-container">
+            <div class="question-text">25. Bạn thường là người có:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q25" class="option-radio" value="a" />
+                <span class="option-label">Cái đầu lạnh và tỉnh táo</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q25" class="option-radio" value="b" />
+                <span class="option-label">Trái tim nóng và nhiệt huyết</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 26 -->
+          <div class="question-card" id="q26-container">
+            <div class="question-text">26. Điều nào tồi tệ hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q26" class="option-radio" value="a" />
+                <span class="option-label">Không công bằng</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q26" class="option-radio" value="b" />
+                <span class="option-label">Tàn nhẫn</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 27 -->
+          <div class="question-card" id="q27-container">
+            <div class="question-text">
+              27. Các sự kiện nên xảy ra theo hướng:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q27" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Được lựa chọn và cân nhắc kỹ lưỡng</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q27" class="option-radio" value="b" />
+                <span class="option-label">Ngẫu nhiên và tự nhiên</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 28 -->
+          <div class="question-card" id="q28-container">
+            <div class="question-text">28. Bạn cảm thấy thoải mái hơn khi:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q28" class="option-radio" value="a" />
+                <span class="option-label">Đã mua một thứ gì đó</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q28" class="option-radio" value="b" />
+                <span class="option-label">Đang lựa chọn để mua</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 29 -->
+          <div class="question-card" id="q29-container">
+            <div class="question-text">29. Trong công ty, bạn là người:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q29" class="option-radio" value="a" />
+                <span class="option-label">Khởi xướng các câu chuyện</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q29" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Đợi người khác bắt chuyện với mình</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 30 -->
+          <div class="question-card" id="q30-container">
+            <div class="question-text">30. Đối với quy ước xã hội, bạn:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q30" class="option-radio" value="a" />
+                <span class="option-label">Ít khi nghi ngờ những điều này</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q30" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Thường xem xét lại tính đúng đắn</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 31 -->
+          <div class="question-card" id="q31-container">
+            <div class="question-text">31. Trẻ em thường:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q31" class="option-radio" value="a" />
+                <span class="option-label">Chưa cố gắng đủ</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q31" class="option-radio" value="b" />
+                <span class="option-label">Chưa vui chơi đủ</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 32 -->
+          <div class="question-card" id="q32-container">
+            <div class="question-text">
+              32. Khi quyết định, bạn thoải mái hơn với:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q32" class="option-radio" value="a" />
+                <span class="option-label">Các tiêu chuẩn rõ ràng</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q32" class="option-radio" value="b" />
+                <span class="option-label">Cảm xúc và cảm nhận</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 33 -->
+          <div class="question-card" id="q33-container">
+            <div class="question-text">
+              33. Bạn nghiêng về tính cách nào hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q33" class="option-radio" value="a" />
+                <span class="option-label">Cứng rắn và kiên định</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q33" class="option-radio" value="b" />
+                <span class="option-label">Nhẹ nhàng và mềm mỏng</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 34 -->
+          <div class="question-card" id="q34-container">
+            <div class="question-text">
+              34. Khả năng nào đáng khâm phục hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q34" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Tổ chức và làm việc có phương pháp</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q34" class="option-radio" value="b" />
+                <span class="option-label">Thích ứng và xoay xở linh hoạt</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 35 -->
+          <div class="question-card" id="q35-container">
+            <div class="question-text">35. Bạn đề cao tố chất nào hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q35" class="option-radio" value="a" />
+                <span class="option-label">Sự chắc chắn và ổn định</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q35" class="option-radio" value="b" />
+                <span class="option-label">Sự cởi mở và linh hoạt</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 36 -->
+          <div class="question-card" id="q36-container">
+            <div class="question-text">
+              36. Khi tương tác với tình huống mới, bạn:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q36" class="option-radio" value="a" />
+                <span class="option-label">Thấy phấn chấn và hào hứng</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q36" class="option-radio" value="b" />
+                <span class="option-label">Cảm thấy mệt mỏi</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 37 -->
+          <div class="question-card" id="q37-container">
+            <div class="question-text">37. Thường thì bạn là:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q37" class="option-radio" value="a" />
+                <span class="option-label">Người thực tế</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q37" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Người có trí tưởng tượng phong phú</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 38 -->
+          <div class="question-card" id="q38-container">
+            <div class="question-text">38. Bạn thường có xu hướng:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q38" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Xem người khác có thể làm gì hữu ích</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q38" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Xem người khác nghĩ và cảm nhận thế nào</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 39 -->
+          <div class="question-card" id="q39-container">
+            <div class="question-text">39. Bạn thoải mái hơn khi:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q39" class="option-radio" value="a" />
+                <span class="option-label">Thảo luận vấn đề kỹ lưỡng</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q39" class="option-radio" value="b" />
+                <span class="option-label">Đạt được sự nhất trí về vấn đề</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 40 -->
+          <div class="question-card" id="q40-container">
+            <div class="question-text">
+              40. Cái đầu hay trái tim chi phối bạn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q40" class="option-radio" value="a" />
+                <span class="option-label">Cái đầu</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q40" class="option-radio" value="b" />
+                <span class="option-label">Trái tim</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 41 -->
+          <div class="question-card" id="q41-container">
+            <div class="question-text">41. Bạn thích công việc theo dạng:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q41" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Được giao trọn gói, làm xong rồi bàn giao</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q41" class="option-radio" value="b" />
+                <span class="option-label">Công việc hàng ngày theo lịch</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 42 -->
+          <div class="question-card" id="q42-container">
+            <div class="question-text">42. Bạn tìm kiếm những điều:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q42" class="option-radio" value="a" />
+                <span class="option-label">Theo trật tự và thứ tự</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q42" class="option-radio" value="b" />
+                <span class="option-label">Ngẫu nhiên và bất ngờ</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 43 -->
+          <div class="question-card" id="q43-container">
+            <div class="question-text">43. Bạn thích kiểu nào hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q43" class="option-radio" value="a" />
+                <span class="option-label">Nhiều bạn bè ở mức xã giao</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q43" class="option-radio" value="b" />
+                <span class="option-label">Một vài người bạn thân</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 44 -->
+          <div class="question-card" id="q44-container">
+            <div class="question-text">44. Bạn thường dựa vào:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q44" class="option-radio" value="a" />
+                <span class="option-label">Sự kiện và thông tin thực tế</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q44" class="option-radio" value="b" />
+                <span class="option-label">Nguyên lý và nguyên tắc</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 45 -->
+          <div class="question-card" id="q45-container">
+            <div class="question-text">45. Bạn hứng thú với việc gì hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q45" class="option-radio" value="a" />
+                <span class="option-label">Sản xuất và phân phối</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q45" class="option-radio" value="b" />
+                <span class="option-label">Thiết kế và nghiên cứu</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 46 -->
+          <div class="question-card" id="q46-container">
+            <div class="question-text">46. Lời khen nào giá trị hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q46" class="option-radio" value="a" />
+                <span class="option-label"
+                  >"Đó là người có suy nghĩ logic"</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q46" class="option-radio" value="b" />
+                <span class="option-label"
+                  >"Đó là người rất tình cảm, tinh tế"</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 47 -->
+          <div class="question-card" id="q47-container">
+            <div class="question-text">
+              47. Bạn thích mình có tố chất nào hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q47" class="option-radio" value="a" />
+                <span class="option-label">Kiên định và vững vàng</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q47" class="option-radio" value="b" />
+                <span class="option-label">Toàn tâm và cống hiến</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 48 -->
+          <div class="question-card" id="q48-container">
+            <div class="question-text">48. Bạn thích điều nào hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q48" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Một tuyên bố cuối cùng, không thay đổi</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q48" class="option-radio" value="b" />
+                <span class="option-label">Một tuyên bố dự kiến, ban đầu</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 49 -->
+          <div class="question-card" id="q49-container">
+            <div class="question-text">49. Bạn thoải mái hơn vào lúc:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q49" class="option-radio" value="a" />
+                <span class="option-label">Trước khi đưa ra quyết định</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q49" class="option-radio" value="b" />
+                <span class="option-label">Sau khi đưa ra quyết định</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 50 -->
+          <div class="question-card" id="q50-container">
+            <div class="question-text">50. Bạn có thấy mình:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q50" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Dễ dàng bắt chuyện với người mới</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q50" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Khó trò chuyện với người mới quen</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 51 -->
+          <div class="question-card" id="q51-container">
+            <div class="question-text">51. Bạn có xu hướng tin tưởng vào:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q51" class="option-radio" value="a" />
+                <span class="option-label">Kinh nghiệm của mình</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q51" class="option-radio" value="b" />
+                <span class="option-label">Linh cảm của mình</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 52 -->
+          <div class="question-card" id="q52-container">
+            <div class="question-text">
+              52. Bạn cho rằng mình thuộc tuýp người nào hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q52" class="option-radio" value="a" />
+                <span class="option-label">Người thực tế</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q52" class="option-radio" value="b" />
+                <span class="option-label">Người khôn khéo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 53 -->
+          <div class="question-card" id="q53-container">
+            <div class="question-text">53. Ai đáng được khen ngợi hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q53" class="option-radio" value="a" />
+                <span class="option-label">Người giàu lý trí</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q53" class="option-radio" value="b" />
+                <span class="option-label">Người giàu cảm xúc</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 54 -->
+          <div class="question-card" id="q54-container">
+            <div class="question-text">54. Bạn có xu hướng hành xử:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q54" class="option-radio" value="a" />
+                <span class="option-label">Công bằng và vô tư</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q54" class="option-radio" value="b" />
+                <span class="option-label">Thông cảm và đồng cảm</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 55 -->
+          <div class="question-card" id="q55-container">
+            <div class="question-text">55. Bạn thích:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q55" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Đảm bảo mọi việc được chuẩn bị sẵn sàng</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q55" class="option-radio" value="b" />
+                <span class="option-label">Để mọi việc diễn ra tự nhiên</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 56 -->
+          <div class="question-card" id="q56-container">
+            <div class="question-text">
+              56. Trong các mối quan hệ thì mọi việc:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q56" class="option-radio" value="a" />
+                <span class="option-label">Có thể thảo luận để giải quyết</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q56" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Diễn ra ngẫu nhiên tùy hoàn cảnh</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 57 -->
+          <div class="question-card" id="q57-container">
+            <div class="question-text">
+              57. Khi chuông điện thoại reo, bạn sẽ:
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q57" class="option-radio" value="a" />
+                <span class="option-label">Là người đầu tiên nhấc máy</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q57" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Hi vọng có người khác sẽ nhấc máy</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 58 -->
+          <div class="question-card" id="q58-container">
+            <div class="question-text">
+              58. Bạn đánh giá cao điều gì trong mình hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q58" class="option-radio" value="a" />
+                <span class="option-label">Nhận thức tốt về thực tế</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q58" class="option-radio" value="b" />
+                <span class="option-label">Có trí tưởng tượng phong phú</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 59 -->
+          <div class="question-card" id="q59-container">
+            <div class="question-text">59. Bạn sẽ chú tâm hơn đến:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q59" class="option-radio" value="a" />
+                <span class="option-label">Các nguyên tắc cơ bản</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q59" class="option-radio" value="b" />
+                <span class="option-label">Các ngụ ý và ẩn ý</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 60 -->
+          <div class="question-card" id="q60-container">
+            <div class="question-text">
+              60. Điều gì có vẻ là một lỗi lớn hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q60" class="option-radio" value="a" />
+                <span class="option-label">Quá nồng nhiệt, thiết tha</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q60" class="option-radio" value="b" />
+                <span class="option-label">Quá khách quan, thờ ơ</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 61 -->
+          <div class="question-card" id="q61-container">
+            <div class="question-text">
+              61. Về cơ bản, bạn là người thế nào?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q61" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Thiết thực, ít bị chi phối bởi tình cảm</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q61" class="option-radio" value="b" />
+                <span class="option-label">Từ tâm và đa cảm</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 62 -->
+          <div class="question-card" id="q62-container">
+            <div class="question-text">
+              62. Tình huống nào lôi cuốn bạn hơn?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q62" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Tình huống rõ ràng, có kế hoạch</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q62" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Tình huống không xác định, không kế hoạch</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 63 -->
+          <div class="question-card" id="q63-container">
+            <div class="question-text">63. Bạn có xu hướng nào hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q63" class="option-radio" value="a" />
+                <span class="option-label">Theo thói quen</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q63" class="option-radio" value="b" />
+                <span class="option-label">Hay thay đổi</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 64 -->
+          <div class="question-card" id="q64-container">
+            <div class="question-text">64. Bạn có xu hướng nào hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q64" class="option-radio" value="a" />
+                <span class="option-label">Là người dễ tiếp cận</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q64" class="option-radio" value="b" />
+                <span class="option-label">Là người kín đáo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 65 -->
+          <div class="question-card" id="q65-container">
+            <div class="question-text">65. Khi viết, bạn thích:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q65" class="option-radio" value="a" />
+                <span class="option-label">Viết theo hướng văn chương</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q65" class="option-radio" value="b" />
+                <span class="option-label">Viết theo số liệu, dữ liệu</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 66 -->
+          <div class="question-card" id="q66-container">
+            <div class="question-text">66. Đối với bạn, điều gì khó hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q66" class="option-radio" value="a" />
+                <span class="option-label">Hiểu và chia sẻ với người khác</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q66" class="option-radio" value="b" />
+                <span class="option-label">Điều khiển người khác</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 67 -->
+          <div class="question-card" id="q67-container">
+            <div class="question-text">
+              67. Bạn mong ước mình sẽ có thêm nhiều điều gì?
+            </div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q67" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Lý trí và khả năng nhận xét rõ ràng</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q67" class="option-radio" value="b" />
+                <span class="option-label">Tình thương và lòng trắc ẩn</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 68 -->
+          <div class="question-card" id="q68-container">
+            <div class="question-text">68. Điều gì sẽ là lỗi lớn hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q68" class="option-radio" value="a" />
+                <span class="option-label"
+                  >Hành động bừa bãi, không cân nhắc</span
+                >
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q68" class="option-radio" value="b" />
+                <span class="option-label">Hành động chỉ trích, phê phán</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 69 -->
+          <div class="question-card" id="q69-container">
+            <div class="question-text">69. Bạn sẽ thích sự kiện nào hơn?</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q69" class="option-radio" value="a" />
+                <span class="option-label">Sự kiện có lên kế hoạch trước</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q69" class="option-radio" value="b" />
+                <span class="option-label"
+                  >Sự kiện không có kế hoạch trước</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Câu hỏi 70 -->
+          <div class="question-card" id="q70-container">
+            <div class="question-text">70. Bạn thường có hành động:</div>
+            <div class="option-list">
+              <label class="option-item">
+                <input type="radio" name="q70" class="option-radio" value="a" />
+                <span class="option-label">Cân nhắc thận trọng</span>
+              </label>
+              <label class="option-item">
+                <input type="radio" name="q70" class="option-radio" value="b" />
+                <span class="option-label">Tự nhiên, tự phát</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn-glass" onclick="chonNgauNhien()">
+              <i class="fas fa-random"></i> Chọn ngẫu nhiên
+            </button>
+            <button type="button" class="btn-glass" onclick="resetForm()">
+              <i class="fas fa-undo"></i> Làm lại từ đầu
+            </button>
+          </div>
+
+          <div class="additional-info">
+            <label for="additional_info"
+              ><i class="fas fa-heart"></i> Sở thích cá nhân:</label
+            >
+            <textarea
+              id="additional_info"
+              name="additional_info"
+              placeholder="Nhập bất kỳ sở thích hoặc kỹ năng đặc biệt nào của bạn..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-glass btn-primary">
+            <i class="fas fa-chart-line"></i> Dự đoán nghề nghiệp
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+    <script>
+      // Chọn ngẫu nhiên
+      function chonNgauNhien() {
+        for (let i = 1; i <= 70; i++) {
+          const rand = Math.random() < 0.5 ? "a" : "b";
+          const radio = document.querySelector(
+            `input[name="q${i}"][value="${rand}"]`
+          );
+          if (radio) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event("change"));
+          }
+        }
+        showToast("Đã chọn ngẫu nhiên các đáp án", "info");
+      }
+
+      // Reset form
+      function resetForm() {
+        document.getElementById("careerForm").reset();
+        document.querySelectorAll(".option-item").forEach((item) => {
+          item.classList.remove("selected");
+        });
+        updateProgressBar();
+        showToast("Đã làm lại từ đầu", "warning");
+      }
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const questionRefs = [];
+
+        for (let i = 1; i <= 70; i++) {
+          const a = document.getElementById(`q${i}a`);
+          const b = document.getElementById(`q${i}b`);
+          const container = document.getElementById(`q${i}-container`);
+
+          questionRefs.push({ id: i, a, b, container });
+        }
+      });
+    </script>
+  </body>
+</html>

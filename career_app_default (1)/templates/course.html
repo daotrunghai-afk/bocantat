@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hướng nghiệp 360 - Khoá học hướng nghiệp</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: url("https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80")
+          no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 20, 40, 0.85);
+        z-index: -1;
+      }
+
+      /* Navigation */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background-color: rgba(0, 30, 60, 0.9);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #4fc3f7;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        position: relative;
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding-bottom: 5px;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: #4fc3f7;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a.active {
+        color: #4fc3f7;
+      }
+
+      .nav-links a.active::after {
+        width: 100%;
+        background-color: #4fc3f7;
+      }
+
+      /* Phần tài khoản */
+      .account-section {
+        position: relative;
+      }
+
+      .account-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .account-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .account-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #4fc3f7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .account-dropdown {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        width: 220px;
+        overflow: hidden;
+        display: none;
+        z-index: 100;
+      }
+
+      .account-section:hover .account-dropdown {
+        display: block;
+      }
+
+      .account-dropdown a {
+        display: block;
+        padding: 12px 20px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .account-dropdown a:hover {
+        background: #f5f5f5;
+        color: #4fc3f7;
+      }
+
+      .account-dropdown a i {
+        margin-right: 10px;
+        color: #666;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 20px;
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+      }
+
+      .hero-title {
+        font-size: 2.8rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Phần khoá học */
+      .courses-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+
+      .course-category {
+        margin-bottom: 40px;
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .category-title {
+        color: orange;
+        border-bottom: 2px solid orange;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+      }
+
+      .course-card {
+        border: 1px solid #eee;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .course-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .course-img {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .course-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .course-card:hover .course-img img {
+        transform: scale(1.05);
+      }
+
+      .course-info {
+        padding: 20px;
+      }
+
+      .course-info h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+      }
+
+      .course-info p {
+        color: #666;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .price {
+        color: orange;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .rating {
+        color: #ffd700;
+      }
+
+      .register-btn {
+        display: block;
+        text-align: center;
+        background: orange;
+        color: white;
+        padding: 10px;
+        margin-top: 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+
+      .register-btn:hover {
+        background: #e69500;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 15px;
+        }
+
+        .course-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .account-btn span {
+          display: none;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">HUONGNGHIEP 360</div>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Trang chủ</a>
+        <a href="{{ url_for('dashboard') }}">Giới Thiệu</a>
+        <a href="{{ url_for('career_guidance1') }}">Định hướng nghề nghiệp</a>
+        <a href="{{ url_for('video') }}">Video hướng nghiệp</a>
+        <a href="{{ url_for('course') }}" class="active"
+          >Khoá học hướng nghiệp</a
+        >
+
+        <!-- Phần tài khoản -->
+        <div class="account-section">
+          <div class="account-btn">
+            <div class="account-icon">
+              <i class="fas fa-user" style="color: white; font-size: 12px"></i>
+            </div>
+            <span>Tài khoản</span>
+          </div>
+          <div class="account-dropdown">
+            <a href="{{ url_for('register') }}"
+              ><i class="fas fa-user-plus"></i> Đăng ký tài khoản mới
+            </a>
+            <a href="{{ url_for('index') }}"
+              ><i class="fas fa-sign-out-alt"></i> Đăng xuất</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Courses Container -->
+    <div class="courses-container">
+      <!-- Danh mục 1: Công nghệ -->
+      <div class="course-category">
+        <h2 class="category-title">Công nghệ Thông tin</h2>
+        <div class="course-grid">
+          <!-- Course 1 -->
+          <div class="course-card">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                alt="Lập trình Web"
+              />
+            </div>
+            <div class="course-info">
+              <h3>Lập trình Web Fullstack</h3>
+              <p>
+                Học cách xây dựng website hoàn chỉnh từ front-end đến back-end
+                với các công nghệ mới nhất
+              </p>
+              <div class="course-meta">
+                <span class="price">Miễn phí </span>
+              </div>
+              <a
+                href="https://fullstack.edu.vn/@achilleraju"
+                class="register-btn"
+                >Đăng ký ngay</a
+              >
+            </div>
+          </div>
+
+          <!-- Course 2 -->
+          <div class="course-card">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                alt="Phân tích dữ liệu"
+              />
+            </div>
+            <div class="course-info">
+              <h3>Phân tích Dữ liệu với Python</h3>
+              <p>
+                Làm chủ kỹ năng phân tích dữ liệu và trực quan hóa với Python và
+                các thư viện chuyên dụng
+              </p>
+              <div class="course-meta">
+                <span class="price"> Miễn phí </span>
+              </div>
+              <a
+                href="https://codelearn.io/learning/python-co-ban"
+                class="register-btn"
+                >Đăng ký ngay</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh mục 2: Kinh doanh -->
+      <div class="course-category">
+        <h2 class="category-title">Kinh doanh & Marketing</h2>
+        <div class="course-grid">
+          <div class="course-card">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                alt="Tiếp thị số"
+              />
+            </div>
+            <div class="course-info">
+              <h3>Tiếp thị Số Chuyên sâu</h3>
+              <p>
+                Chiến lược tiếp thị kỹ thuật số hiệu quả cho doanh nghiệp trong
+                thời đại 4.0
+              </p>
+              <div class="course-meta">
+                <span class="price">Miễn phí</span>
+                <span class="rating">★★★★★</span>
+              </div>
+              <a
+                href="https://daykembatnha.edubit.vn/khoa-hoc-kinh-doanh-online-mien-phi"
+                class="register-btn"
+                >Đăng ký ngay</a
+              >
+            </div>
+          </div>
+
+          <!-- Course 4 -->
+          <div class="course-card">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                alt="Khởi nghiệp"
+              />
+            </div>
+            <div class="course-info">
+              <h3>
+                Cách xây dựng chiến thuật quảng bá sản phẩm trên mạng xã hội
+              </h3>
+              <p>Khoá học chuyên sâu dành cho người đã có kinh nghiệm</p>
+              <div class="course-meta">
+                <span class="price">Miễn phí</span>
+                <span class="rating">★★★★☆</span>
+              </div>
+              <a
+                href="https://www.udemy.com/course/how-to-build-your-social-media-marketing-strategy/learn/lecture/28047636?start=0#overview"
+                class="register-btn"
+                >Đăng ký ngay</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh mục 3: Ngôn ngữ -->
+      <div class="course-category">
+        <h2 class="category-title">Ngôn ngữ & Kỹ năng</h2>
+        <div class="course-grid">
+          <!-- Course 5 -->
+          <div class="course-card">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                alt="Tiếng Anh"
+              />
+            </div>
+            <div class="course-info">
+              <h3>Tiếng Anh Doanh nghiệp</h3>
+              <p>
+                Nâng cao khả năng giao tiếp tiếng Anh trong môi trường công sở
+                chuyên nghiệp
+              </p>
+              <div class="course-meta">
+                <span class="price">Miễn phí</span>
+              </div>
+              <a
+                href="https://www.youtube.com/watch?v=2dA4Ju0uV5s&list=PLeAAEmuh97Ww4SXd3kPCvzSDHvM2kR2k5&ab_channel=LUY%E1%BB%86NNGHETI%E1%BA%BENGANH"
+                class="register-btn"
+                >Đăng ký ngay</a
+              >
+            </div>
+          </div>
+          <div class="course-card">
+            <div class="course-img">
+              <img
+                src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUSExIVExUVFRgYFhgWFxUYGBoXFRYXFxUaGhkYHyggGhslGxcWITEhJikrLi4xFx8zODMsNygtLisBCgoKDg0OGxAQGy8lICUtLS0uLS8tLSstLi4tLS0tLS0tLSstLS0tLS0tLS0vLS8tLS0tLS0tLS0tLS0tLS0tLf/AABEIAKgBLAMBEQACEQEDEQH/xAAcAAACAwEBAQEAAAAAAAAAAAAABQQGBwMCAQj/xABLEAACAQMABAgKBwYFAgcBAAABAgMABBEFEiExBgcTQVFUk9EVFiIyNGFxdIGzI0JScpGhsRQXc5Sy00NTgpLBYoMIM2OiwtLhJP/EABsBAQACAwEBAAAAAAAAAAAAAAADBAECBQYH/8QAOBEAAgEDAQYCCAYBBAMAAAAAAAECAwQRIQUSMUFRcRNhIjIzgZGhsdEGFCPB4fBSFTRCQyRy8f/aAAwDAQACEQMRAD8A07g5oK1Npbk2sBJgiJJijJJMa5O6gGPi/adUt+xj7qAPF+06pb9jH3UAeL9p1S37GPuoA8X7Tqlv2MfdQB4v2nVLfsY+6gDxftOqW/Yx91AHi/adUt+xj7qAPF+06pb9jH3UAeL9p1S37GPuoA8X7Tqlv2MfdQB4v2nVLfsY+6gDxftOqW/Yx91AHi/adUt+xj7qAPF+06pb9jH3UAeL9p1S37GPuoA8X7Tqlv2MfdQB4v2nVLfsY+6gDxftOqW/Yx91AHi/adUt+xj7qAPF+06pb9jH3UAeL9p1S37GPuoA8X7Tqlv2MfdQB4v2nVLfsY+6gDxftOqW/Yx91AHi/adUt+xj7qAPF+06pb9jH3UAeL9p1S37GPuoDlLoeyXfbW4/7Uf6YqlcbQtrf2k0vLi/gtTZQb4EdrCy5rSE/wDZi7q5VT8TWsfVUn7sfUkVGR8FjZdTh7GLurSH4ntn60ZL4fcOhIkQ6Ism3W1v7ORj7q61ptK2utKctenB/BkcoOPE7eL9p1S37GPuq+ah4v2nVLfsY+6gDxftOqW/Yx91AHi/adUt+xj7qAPF+06pb9jH3UBlfGpoyBLtAkMSDkFOFRAM8pJt2CgNU4M+h23u8Xy1oBlQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQHiWUKMmq9zdUram6lR4X90RlRbeEK7i9Ztg8kfnXh7/b1e4e7T9GPlx97+xahSS4kWuE9XklCgCgCsptPKAxsrzPkt8D/wAGvYbF225yVC4evJ/sytUpY1Qwr1hAFAFAFAZJxt+mR+7r8yWgNJ4M+h23u8Xy1oBlQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQBQHl2wCTzVHWqxpQc5vCSyZSzoJbiYucn4Dor5ptC/qXlVzlw5Lov7xLkIbqEb6ZZppYYIeVMAXlSXCDWcayomQdZtXBOcAZG3OytoWUVShUrT3d/hpnhzfRfEb7zhI8Q8Ikka25FS63DSqWOVMZhViwKkZzrLq42dO2sy2dOnGo6jw4JPrnPn21G/nGCVpvSn7OiNqGRpJo4kUHGWkbG/B2AZPwqG0tfzE5LOEouTfYzKWDppLSCwqzFXbCMwCxyMPJGcFkUhfjWttayrySTXFLVpce71EpYPejLkywxSsuoZI0crnW1S6hsZwM4zjOK0uKSpVZU084bWexmLyskmos44GRxYz6y7d42Gvouxr783bpy9ZaP8AZ+8p1IbrJNdcjCgCgMk42/TI/d1+ZLQGk8GfQ7b3eL5a0AyoDlNOF3mgFdzwhiQEs6qBvJIAHxNAKzxg2HXLfto++gD94Vh1y27aPvoA/eFYdctu2j76AP3hWHXLbto++gD94Vh1y27aPvoA/eFYdctu2j76AP3haP65bdtH30B3g4eaPY4/bbbJ/wDXi/8AtQFit51dQyMGU7ipBB9hG+gOlAFAFAFAeJpVUFmYKo3liAB7SaAr9xw80ahIN7Ccb9Rtf+jNAeTw90cGKNdKjDeJFkQjO3brqMbKwnngB1o7ScE668E0cy9Mbq4/FSayCXQBQBQBQC/Sku5enaf+K8p+JrtxhGhHnq+y4E9COuRdXjSyIpbZYrljFcLFJdjPJunKazQpgugDLghNUHORsXZnf1KdV1bdeJTco0+aeMJvg9Hz4cyNrD0fEXXfBdVNlAqSPEjztJJrYdXkRmEuuuCrmQ7Cu7PRVqltOUlWqyaUmopLimk+GHxWOpq6fBDvTGizKsOrJqNBKsqMwLglFZMONZSQVdtuRtwa51rdeFKeY5U04tLTi86Eko5wV+7miuY/2ics8AWQJKLcCHBUqZGBZ5SgO3Oxdx3DI61KE7efhUcKbabi5Zl2Wiin8+RE8S1ZZNH6sFrGHmVkihQNKcIpVEA19+FBAzvxtrjV3KvcScYtOUn6PF6vgSrRHe6v4o4jM8irEq6xfPk6p3HI3g5GMb81FTo1KlRU4rMuhltYyT9EXKkqysGV1BUjaCCMqR7R+tdrYFeVveeFLTe0a81/cEdVZjkdV74qBQBQGScbfpkfu6/MloDSeDPodt7vF8taAYSNgZoDPeGmnzHkA0BlfKtc4mmOtnbGp2qinzTjdrEbSd+3FdW1t4qKnJas4l7dyc3CLwkd+THQKu4Rzt5hqDoFMIbz6hqDoFMIbz6hqDoFMIbz6hqDoFMIbz6hqDoFMIbz6hqDoFMIbz6hyY6BTCG8+oy4LacfR8yyRnELOBPEPMKsQDIF3B1zrZG8Ag82KF3bx3d+PFcTp2N3LfVObynwN/rmHZCgCgKtw+4Zx6OhBIEk0mRFHnGcb2boQZHtyB6wB+fdPcILq9fXuJWkOfJTci9ARBsHRneecmgJFjoOZZWVteJ4gjeSMlZHUSRKxyBGSuWzvGN2c40UoyjnkSU6U6k1CPFk3hRoeQMXYzaylQRKS+rGdUBmlIBHluBgqPO2HpxTcN3MeBJcW86TW8854NPORE6z2k5GXgmjOCVJVgd+9TtB2HoIPOK2jJSWUQNYNe4tuM1p3S0vSOVbZFMAAHPMrgbA55iMA7sA41tjBqtAFAFAJr9sufVsr5zt2r4l9Pywi5SWIkeuQSC/SmihK0UgYpLAxaNwAca66rqynzlYbxsOwYIxVu2u3RjKDWYyWGu3DHRo1lHOp8bRrSMjTyCQRsHVEUpHrqcozAsxYqdoGcA4OMgEZVzGEWqUcZWG28vHNLRJZ56Z8xjPEYMoIIO0EYPsO+qkW4tNcjYQJwcdbY2a3GLfVaMfRgzCJsjUEmtq7AdUMUzj17a6j2jB1/zLp+nx4+jnrjGfPGcEe48budA4WaOU6Pe1TyQyxQJz415I4k9uMj8K1sK7d6q0+Osn8G2ZmvRweNPaHSaODR4GIfIMgBI+gt8aqZHOz8mPYHPNW1pcypzqXb9bVL/2lz9yz78GJRziJZIAF1cAALjAGwADcAOiqNvVlGvCfPeT+Zu1oWCvqqKAVkBQGScbfpkfu6/MloDSeDPodt7vF8taAmXZ8k0BinGG21vYf0oCuaOH0Uf8Nf6RXfpeoux5Wt7SXdkjFbkWT1HEWIVQWJOAACST0ADaTWG0tWZWW8IvOg+LeRwGuX5IH6iYL/Fj5K+zbVGrfJaQWTp0dmyks1HjyLVbcArFRthLnpZ3P5AgflVV3lV8y9GwoLlk+XPAGxYbImQ9KO/6EkflRXlVcxLZ9CXLBU9O8XEsYL278sB9RsB/gfNb8vjVunfRek1go1tmyjrTefLmUh4yCQQQQcEEYII3gg7jV5NPVHMejwz5q0MEfSA+jf2VFceyl2LFr7aHdH6UrhHpwoAoD8ucNtONeXs05OV1ikXQIkJEePbtb2uaASIxBBBIIIIIJBBG0EEbj66Ad2umZJJ9coJJZFRdnk5kRQsb6oIBfVGrjcc7smtFFQjjkSQqyjNTXFErhJpJ9YK8UmsSrZnyrtGPqsqnGqWG/fs2GsR3HHEeBvXrVKjW/wAvLAk0rpKW4laaZtZ2+AAySFUDYqjJ2esneSa2hBQWIkLberIgPOCQeYjYQeYg8xrYwfpvi90+b2ximY5kA5OX+JHsY+rWGGx/1UBZKA+GsN41YEdycux37a+YbSnGd3UlF5TfEvQ9VCjhFfcjFrB2Vi6rGEVXZ3Y4WMK+w63tGACcjGaWFDxqu60msNvLaSS55RibwhLa6Rmt1ummkRzFr3EitrhkjZCUEe1gyFo2AGRjyvVnp1re3uJUlSTSliKaxhtPXe0TTw/eaKUlnJYtEPK0ETTBRK0amQKCFDMASACSdhON/NXGuo041pRpeqm0iWOcLJzs9MwyRNOr4iRpAzt5KjkmKucnZqgg7d1b1bOtTqqk1mTSaS148DCkmskuGdHzqMrYODqkHBxnBxuOCNnrqGdKcPXTXcymmRtI6+YlWHlVMo1zrheTCgsr4Pn4YL5I6c81S2+6lNue68aaZznl5aczDPdpDIGkMjowZ/o9VNUrGBsVjk6xB1jn11pUnBxioJrC11ym+qMpPmS1GSB661ox3qkY9WvqHwLBX1hFAKyAoDJONv0yP3dfmS0BpPBn0O293i+WtATLvzTQGJcYW9vYf0oBDo0fQx/w0/pFd6n6i7I8lX9pLuyTq1uRmtcDODSWkXLzYEpUsxbGIkxkjPNs3n/iuRc3DqPC4HorK0VKO9L1n8ixaL0nFcRrLE2srKrDYVbVcaykq2CuQcjIqqXyZQBQHK4uFQZY4G4dJO/AA2sdm4bTQFL4UaEh0hbLe2pDOyB1K7OVTGcEb9cDdnbkYPqt21xuPdfA519aKpHfj6y+Zl4FdY8/kj6RH0T/AHTUVf2UuxYtPbw7o/SNcM9SFALeE1wY7O5kXelvKw9qxsR+lAflOCEkqigsSQqqNpJJwoA5yTgUBqfBviqXVD3rnWO3kozgD1M+8n7uMdJqtOvyiWI0OpcbbgTo9AALOI4+2DIfxkJNROrLqSqlFciVd8GbOVi8lrA7McsxjXWJ6S2M5rCnJaJmXCL5Ff0txY2MoPJq9ux50ZmXPrRyRj2YreNaS4mkqMXwMp4UcGZrGQJKAytkpIvmuBv37mGzKndnnG2rUJqS0K0oOL1NK/8AD9dEpeQ8yvFJ8ZFdD+UQrY1NXnnCjJPfVO8vaNrDeqvsub7G0YuXAV3N2W2bh0d9eG2jtmtd+ivRh0692WoU1Ej1xyQU6esWka2kUa/ITiUpkAsOSkj8nWIGsC4baRuNX7GvCCqQk8b8d3PTVPXy0NJJvDK3p+ykd2MoMZvp7a2SPWBZbeFmmkLFSQGYCXYCcArtzmuvZVqcIqNN5VKMpt8nKWixnktCOSb489B5pGeaC2WFZOWuZMxQMRgknOHfB+omGdtmdXcCwFc2hCnXuHWcd2nH0pfZd3wRu20scyuXnkaOiswV5MzmzkzkPiOdzM+zZthjdz97NdilFVNoSuGnndU101SSXubwRvSGCx8CLfFokhGHuWe5fpzcMXAPsQov+muPtepv3TgnpDEV7vuySmsROGgprq6i/aeX5LXd+SiCRlQiOyASMyly51dpBAGdgqa6ha2tVUHDewlvSy85azpywveYjvSWcjXQWkxcwrMF1CS6suc4eN2jcBvrDWU4OzIxsG6ufeWrtqzp5zwa7NZX1N4y3lkcWEeXHq291XthWrrXkXyjq/2+ZrVliI5r6KUwoAoDJONv0yP3dfmS0BpPBn0O293i+WtATLvzTQGJcYW9vYf0oBLo0fQxfw0/pFd2n6i7I8hXf6ku7LZwA0YJrxSwysQ5Q+1SAg/3EH/TUN1Pdp9y1s6l4ldZ4LUtHGPeSEJb8kzQsVLKDj9plYkQWiHoZlLSHcEQ9Ncg9KceAGjXeRroys0as/lqSq3M7eTNNgb4EAEUSnYAhbnBoCfprh/DCxjiQzspwSDqpkbwGwSfgMeutHNI6lvsqpUjvSe6vmcNF8YsTsFmiMIP1g2uo+9sBA9eDRTRvW2RUiswefLgzvw40Ssi/tJmdYUiPKhNdyFTMkM8KrnVmjk1W1gNqlgcgCtzkcCHwI0rLyvIcimodYztFnCztmVZxkkchcIddSoGqwKnaaAq3DrRggvHCjCyYkX1a+dYf7g34iuxaz36a8tDzF/S8Ou0uD1KtpMfRP8AdNb1/Zy7Edo/14d0fo6uIerCgIembXlbeaL/ADInT/ehX/mgMM4l9FiSeS5df/IRQmeZ5dYE+0KpH+uoK8sLBNRjl5NaEcxOS6AZ80ITs5xrawyfXgeyq2hZ1JVamwUBxnjkJ8h1UY3FC2326w2er86ysGryIuG+iP2mwmRgDIimRCPtxgsuM7tYZUjbsYjJ31vTliRpUjmOog/8Ptv5F5LzM0KfFBIx/KQVeKZqz2iE5Iyfaa5lbZFrWnv1ItvzbN1UklhALNPs/rWFsWxX/Wh4kupxvLMavkgAjo565+1ti0pW7dvBKS105+RvTqPOorrwxaOM1ojsjsgZoyShO9Sw1SR7QSKkhWnCMoxeFLj5mGk9T1yC6/Kao19XV1sDW1c5xnfjJziseJLc3M6cceYxrkpnC7gnLKXe21fLWZirOQeXnRIC4BGFAi5Q785Neh2btalCKjX5YWcf8Vl4fvxyIZ03yLbcyGJFEcLShcLqoYwwUDAI5RlBxgbM521w4RjWnJzmo5y8vOM+7JLnHBFJnd0VUMk9oZruVrg6jRxpblpX2Pq6iuyiNSyMDrOWOSDXpIqEm5KMZ7sEo6pty0XXOE+q4LBDw04aly0DFbrBGlpqGEDEfJkMp2nOGBOsdbOTnOc521566/M1Lh+Mn4j5Pj5afQmjhR04FnsoNVfWd9e92Rs/8nQw/Wer+3uKlSe8yRXVNAoAoDJONv0yP3dfmS0BpPBn0O293i+WtATLvzTQGJcYW9vYf0oBRowfQxfw0/pFdym/RXY8dXf6su7NG4qEGtcnnAiH4mTP6Cqd8/V951dj8Z+79zQJoVdSrAFWBBB5wRgj8DXPO4V/hhKLTR0nIqI1RI4kC7Aqs6ReTjdhW2eyt6cHN7q8/obQqRpzjKXBNZ7ZMgBGPVVXdecY1PaeLDd38rHHJHa727BkVejYNxy3qefqfiGCniMMx65+mhr3FpeGWyw20RyMi5+zhWA+GsR8Kg3XF7rK19KnUqKrT4SSf7fsWWxso4Y1iiQIiDCqowAOgUKRQONZBykB5yjj8CuP1NdGxejOFtj1o9mZ3pQfQv8AdNWa/s5djn2b/Xh3R+i64p60KA8yZwcb8bPbWHnGhlYzqZ3wP0M1pdX8RUhXlSaMkb0k5TK56VYFcdGqeeqlV5SyWaSw2K+F2j7x7xDaoCpMTCYE60bIza4La2xDkEjBBAAG7FbxnDdwYnTmpF/NViwFAULjGsL6V1W3jEiMigNzxSq7EtknChgVBJBGFxs57FKUUtSCrGTehdJdURMAcgI2dpPMc79uKibTllEm61HDFfFFoJ7SwjWQFXk+lkB2YZwAowecIqg+vNW025N8ipJJRS5l4qQ0CgCgF17ZfWX4juryO2NhuTde3XeP7r7FinV5MX15Fpp4ZYCsAKAKA9IpJwBk1LRo1K01Cmm35GG0lqM7KyCbTv8AyFe62VsZWv6tXWfyXb7lWpU3tFwJld4iCgCgCgMk42/TI/d1+ZLQGk8GfQ7b3eL5a0BMu/NNAYlxhb29h/SgFeix9DF/DT+kV26fqLseMrv9WXdl64sroLcPGf8AEj2e2M5x+DN+FVr2OYJ9DobIqYquPVfQtPCjhUtqTHqkuEEjEg4SEko8yj/F5NtRnQEEK2a5p6M8aNuBpC0ltrgBJ0HJXCrtCyYDJJHnejDVkU/DeDW0JOLTRrKO8sGRac0HPaOUmQgZ2OM6jDpVt3w3iurCpGeqKEoyj6L4fI4aL0bLcOEgjMjHo3D1s25R6zW05xgsyNYxctEbRoyy8HWIRVM8qqzai4BllILFV1vZj2Lnmrk1J78nI6MFiKXQi8GeFhlZLeYAyksgeINqSPAP/wCllXaUiST6MOT5TZxitDYrfGVdh7pUH+FGAfvP5R/LUrp2ccQz1PN7Wqb1ZRXJFJ0qPoZPumpq/s5dipZv/wAiHdH6HrjHrwoAoCPeW+upHPzGo6kN9YJKc9yWRFa2PJsck56Ko7ri9TozreIlg7yPjGwn1gZx7Rv/AABoRnnlwdwY7ubGM85zjd+NA1g9yprAjpoZi8PJw4PRxs8iq+vyTAPjaA5GsFJ+0BgkesdNTUaWXlmlzcb2iLJVwoBQBQBQBQHCa1Vt429I31zrzZVtda1I69VozeM5R4ER9Gnmb8a4Fb8LP/qqfFfuvsSqv1R48Gt0r+fdVVfhi6z60fn9jbx4nWPRv2mz7Kv2/wCF4J5rTz5LQ0dd8iZFCF2AYr0VtZ0baO7Sjj+9SFyb4nSrJgKAKAKAKAyTjb9Mj93X5ktAaTwZ9Dtvd4vlrQEy7800BiXGFvb2H9KAX6LH0MX8NP6RXap+ojxVx7WXdjCxuWikSVPORgw+G8H1EZHxrMoqSaZrSqunNTjxRpmlbZdIW0c9uwSeJuVt3P1JQCGR8b0YEow5w2eiuNODhLdZ7GhWjWgpxInBTg/Osou5nkjYhvo2fXfk5fpORmY51+SlL8m4OdVsHorUmLiyg7DtFAfEQAYAAHq2UBWOF/ByW4ZZY5nVkQooGAYw5PLyw7PSGj+jVmOF1iRjbkDzo+Y21sb28RFuXTGqNrqmszQ25fe7LrHLc51juFb04OcsIguK8aFNzkZtdztI7SOcs7Fj7T/xXZjFRSSPHVKkpycpcWL9LD6GT7pqOv7OXYnsn/5EO6P0JXHPYhQBQBQHKaBW3j489aSgpcTaM3HgLriHGdQ65XGRzj2kerJxiqtSG6srUnhXTeGR4tdiAF9uDnA6cc/N+NRLLeETzlGKyZlxp8MJY5BaW0jIAuZXCsjEnI1ULDOqBtLLvJwCMHNunSjxev8AehUlXb4Fn4kdDmKyNwWJNy+sFIIwsZZAdu8sdZs9BHRkzkRolAFAFAFAFAFAFAFAFAFAFAFAFAFAFAZJxt+mR+7r8yWgNJ4M+h23u8Xy1oCZd+aaAxLjC3t7D+lAQ9FD6CL+Gn9Irs0/VR4i49rPuyVityHI04P6bktX1k2qfPQ7j3H11DWpKoi7Z3kreWnDmjSdD8JLe4ACvqv9h8BvhzN8K506M4cUekt76jX9V69HxHFRFwKATaY4SwW4IZ9d/sJgt8eZfjUtOjOfBFK4v6NHi8vojNdPaZkun1n2Aeag3KD+p9ddGlSVNaHm7u8lcSy+HQW4qYpkPS4+gk+4airezl2LVl/uId0foGuQezCgCgCgIt9IRsBxnO32Y76520biVKCUefM3hFNiweSyyKVU7mBIAI59vSKg2VdS9jJZXLyf2ZFcUsSVSPHn5r+AvL+MExROgLec2sNg6Bt3+rmzXTajbU3Uxnouv8EVWq6klTi/f0RB0toC3uAiTRLIsTB1DDO0fVPSp+sOfZXnVe1VWdXOvPp2LsaUYw3UWeBQFUKAqgAAAYAGNgAG4V6WLyskJ0rYBQCeDhJA6q6i4ZWAZSLS7wQwyCPouigOnh6L7Fz/ACl3/aoA8PRfYuf5S7/tUAeHovsXP8pd/wBqgDw9F9i5/lLv+1QB4ei+xc/yl3/aoA8PRfYuf5S7/tUAeHovsXP8pd/2qAPD0X2Ln+Uu/wC1QB4ei+xc/wApd/2qAPD0X2Ln+Uu/7VAfY9ORFlXEyliFBe3uUXJ3As8YUfE0AzoDJONv0yP3dfmS0BpPBn0O293i+WtATLvzTQGJ8YQ2t7D+lARdEj6CL+Gn9IrsQ9Vdjw1y/wBafdktUJOAMk7ABtJJ3AVtkiQ10vocRRW8ilm5WPXfIGFPkdA2DysbeioqdVybXQt3Ft4VOEk3qsvyFJWpimWLQFheyqWjllSMbM67YJ6FXIz6z+u6q1WdOOjSydSzo3dVZhJpd38jhp+O5iIWW4aQNndJIRsxkMDgZ2jZtrak4S1iiO8VxSaVSbefNiQJzVMc9avBYpuCrRwl5HAblVjAXaBk7TtxrE7gNnt6K/5hOWF0Oq9muFNym9cpf3qIrq2MbshwSpxkbj0EeojbU8ZZWTm1IOE3F8hdpkfQSfcNaVvZvsT2P+5p90b9XJPahQBQBQES/Hmn14/Ef/grmbUhmkpdGSU+Ih0lo3XkVwwU6pU5GegjnHQaoWe0Z2sXGKTy+ZFcWka0k2yM+h5AurroRjG5gejp31e/16e7hwXx/grf6XHOkvkOguzHOf1OyuJThvSS6s6jY3FevwVT7QBQCvgr6Fa+7Q/LWgGlAfGONp2CgPiOCAQQQRkEbQQdxBoD1QBQBQBQHhpACASAW3AnacDJwOfZtoD3QBQC/TPmx/x4vmCgGFAZJxt+mR+7r8yWgNJ4M+h23u8Xy1oCfMuQRQGVcPNEFiSBQFJ0PpURgW8/kOg1VY7nQbFOenG+ujb1U4pPijzG0tnzjUdSCymNxpCL/NT/AHjvqxk5Xg1f8WSL7hFGyDXmiAG1iCg1jliC2N5w2MfHeTUeIw1LElc1kobr+HHv/fMiC+yNYQXRTfri2nKY6dbV3eutPzNMm/0i6xnC+KGWjeFsWouJIyFGAVcI+Mk4JOSNpPRWd2M9UzMZXFHEJQehy0hp1JWyZYwB5qhlwoO/47Bt/QYFSQiorQrV3Xqyy4vHJEX9vi/zY/8AcvfW2SHwav8Aixn42ExtG06OC4fLOpII3jftBGwg1H4UM5Rc/MXTpuEk3qn/AHuLptKRsxZpkLMSSdZdpO+pFhLCKsqdaTcmnlnjRsf7fOtnBlwSDcSDzY4s5bb9tgCqjpOeY4rXFVKLiuJ1dmbPqeIqs1hLX3m8Vzz0oUAUAUBn/CPhDm8jCn6OCQBugsfJkJ+6CR8G6aqXkd+lKK6ZO/aWOLWU2vSktO38lkvSmowdgqkYJzjf0HprzlOE5ySgss5TqKn6UngqvBQ/TOZJidXyUDM2GJO8BufAGzftrq31Gr4axDC56cC9eX1tUhCNNrLWf4GvDC7MdvgEhndVBBwRg6xI6Ni/nVKxhvVl5a/33mLCkqlZJrRajngtpb9ogDnz1Oq/3gBt+IIPx9VelTyU762/L1nHlxXYcVkqBQCvgr6Fa+7Q/LWgGlAZxxp6eZyuireQRyTIXupT5sFooJkZjzZAPw2fWFAVzgpwvmg5IQRM8FxItvo6zJUMYImxLdSPglSfK9ROtvC5oDaaA+0B8oBLwz0zLZ2klzFBy5iAZk1tXyAfLbODnVGTj1UBkF5fXF1dIY5+UuNY3eibhgqLJE2BNaPjChl1SMHnRwcBhQGz8HtNRXcIlikjk2lXMbFkEi411DEDIB3HAyCDz0AzoBfpnzY/48XzBQDCgMk42/TI/d1+ZLQGk8GfQ7b3eL5a0AyoCBpDRqyDaKAq+kOAsMow8auOggGgF37rrP8AyF/PvrOWY3V0IvFvwRtMyaSMK6uu4tV1SwWOJinK6u0mRyrEdAxjfTLGEWqbh9ZIpdv2lVUEszWd6AANpJJiwB66wZK5xrcEYJITpGOJTJCOUlAGBNCPP1sfXVcsG37MHmxnJhpMi6I4vrG4iSZIVKuARv76bz6jdXQmfuts/wDIX8++m8+o3V0Pv7rrP/IX8++m8+o3V0JNrxYWI862Q+3PfTefUYRcdEaJhtoxHBEkSDbqooUZ5zgbz66wZJ1AFAFAL9PX/IW8kvOq+T95vJT8yKMntqPjVYw6syB1zv29OefpzUGT2ySSwiw6GvROyxly8oXYXBAAUDds3+ob9UmrMHQtYYgv73Pntxs27rVJVJx3Y50zyXLCG95o/UV3LBlC6zhhjcNuMeobjn21rTv8y9JGs9j7ySpvXzKjf35lIAZjGmQgbeM41t+3eMAc2KiqQpKo5U1jPE9XsSzq21B+N6zfwX91HvF/e8ncclnZKpH+pAWH5a/5VmDN9sUd6ipr/j9H/JpFSHmAoBXwV9CtfdoflrQDM0BiPCjgnPByn7TIWiuHa40jegBcwxN9FaxoWJUsdTZzkoAWCGgLRxWaCZy2lbiMRyTIEtYh5sFooAjVejIx8Nv1jQEzh/w5/ZT+z2+DPjLMdojB3bOdyNuNw2ZznFQVau7ojtbL2V+YXiVPV+v8GU3mmbiU60lxK5PS7Y+Cg4HwFVnJviz1NO1oU1iMF8CfoThfeWzApMzrnakhLqR0bdq/AitozlHgyC52bb11hxSfVaM2rgzp6K+gEqDH1ZEOCVbG1T0jbsPODVuE1JZPG3lpO1qOnL3PqjLOG+hOQnjsESO3gkPK6MmQFTFeqdYpI5JP0hwM7h9HgeSa3Kpa+Lng/cxyveyD9mF3ErXFoVGy5BIaVMHyAw8rVOT5ZB3CgNAoBfpnzY/48XzBQDCgMk42/TI/d1+ZLQGk8GfQ7b3eL5a0AyoAoAoDzKuQR0gigKlxZSa2jY4M6slvr28mMZSSJiucHZkjVYZ5mFARuFHBW7ezuUXSN3MzQSBYitoBIShAQkQg4O7YQdu+gO/C3hJawQGzlWSeWaAo0EIBk1HTUYschY12naxHqzWUskdSrCnHem8IqHAnhTPY2yQTWMkgXe0csTN8EJGfxrO4ypHadq3jeNK4PcIre9jMkD62Dh1IKujfZdDtU1qXk01lDahkKAKAKAKAKApvGRd4SKIfWYufYgAAPxfP+mtZ8DtbFpZqSn0X1KEBUR6M+qSCGBKsDkEHBB6QaGJQUlhna4v5nGrJM7qTuOMHG7OAM+ytVCK4IhhbUoPKjqcMVsWDvZXRilSQfUdW+CkEj4isriQ16fiU5Q6o2dTUx4c+0Ar4K+hWvu0Py1oBpQHiWJWUqyhlYEEEAgg7wQd4oAOFHQAOboFAfma4vjO7TMctKxc+1jnHw3fCq1zTdOrKLPdbKqwqWdNw6Y964/M5k1DGLk1GPFl2rVhSg5zeEtWyObwZ3V147Hk4+lLXseTqfi2mp4hTbj1zh/DH7mhcTekCLt4wfJliJI/6oyCv5M341S8GdCpuSJ9o3NG9s43FLk8eazyZsUkCsVLKrFTrKSAdVsEZGdxwSMjpNSnnTpQBQC/TPmx/x4vmCgGFAZJxt+mR+7r8yWgNJ4M+h23u8Xy1oBlQBQBQHwmgMKseG2kLSSSOOwUyy3Ek8+uSxOufJQahwmqgRQctuzigLKvHLCFcS2c8MioxAIDoXG5dYYIGecgDYaATaEtGxrSuDNOdeaRjvd9pyeZV3AcwFWIrCPGXlxK5rvXCzhZ4IfTaMQIrC4iLeVrDXONh8nU8nacUUteBidnBQUlUjnXOvwxoVq9vGs5o76M6pVljmA3PE51RrdJViCD7a1qR5l/YtzJT8F8HqvI2qxuRJGsi7mAP41CelO9AFAFAFAFAZpxgzFrrVG5I1HxJZj+RFRzZ6fY8MUHLqyuVodcAKGD5mhk+mgCgNc4OT69rCx2nk1B9qjVb8wamR4m7huV5x82MqyVxXwV9CtfdoflrQDSgIWmNKxW0LzzNqpGpZjgk4GAcAbTtI/GgOtndJNEssbB45FDKw3FWGQfwoD8z6e0c9ncy25GNRyFzzodsbfFcH8q7Lo0rqClNfcq0L+5saj8KWE+XJi+SYnfW9CzpUXmK16mL3a91eLdqy06LRHOrRzTT+I7RTGaa6IIRE5NTzF3ILY9igZ++K5O0d1yj11/Y6tjUlGjOHJtP4Z+5qWltP29s8Ec0mq9xJycS4Ylm9ig4GcDO7LCueWBkrAjIOQdxFAfaAX6Z82P+PF8wUAwoDJONv0yP3dfmS0BpPBn0O293i+WtAMqAKAKAKAjpYxglgi5O84GaAScL+DcVxaXEaxoJHhdUbAyGKnV/PFAZzoO+EscchG7AkQ7w67JEPQcgirMXlHiLmj4Fw4yWiee6LTfaRQrL9OZVkGI4ihHJnIKnbsGqMjyd9apFutcwlGfp7ya0jjh/88uJnnDy5xAsWMtK6gexWDH89X8aVHobbFpOVdz6L66G1cD4mWzhVt4QfpUB6oc0AUAUAUAUBk/C6TN5N95R+CKKilxPX7NWLWHv+ooIrUvn3NDAYoZAmhg+UMmm8A5c2aj7LOP/AHFv/lUseB5LascXMvPH0LFWxzhXwV9CtfdoflrQDQ0BhmlDfNfNFKUkv7RmaMNiOG80fOfpEIPkDVBOf+kNvMeaAecXemUsrrwdyols7kvJo6YNrLkMeVg19xIYH4/fAoC38NuBUOkEBY8nMgISUDOzfqsNmsuduMgjbgjJzYoXEqT04dCKrRjUWplF9xW6RRsLGkw5mSRBs9YkKkV0o31J8dCi7Oa4DHQPFHcyMDdOsCc4Uh5D6hjyV9uT7KjqX8EvQ1N4Wb/5M1uCC3sLbACwwQIWJ6AMlmJ3knaSd5Jrlzm5y3pcS+opLCMn0hJJpCQX9q5F5cxclZ29w0cbW8BZknuYsHL5GcHAYazkawUVqZLBxTNMWkSFmXR1sv7PEHXy5pkYmWfJ2qNYnyd2Co2FTQGl0Av0z5sf8eL5goBhQGScbfpkfu6/MloDSeDPodt7vF8taAZUAUAUAUAUB8NAZfw14EzpK93YEBn2yxnajnpx0+sbaypNcCvcWtK4jiovuUe40npPzBZgNuzqsR8Ntb+IznR2JQTy22crjQGlmSN5o+UCyBxsGsCPYBs27q0cm+J0KNnRoy3qaxyP0BoSQtBGSNU6oyOjZWCyTqAKAKAKAKApfCjgyZJWmVW8rGtqHJyBjJU56BurDimdC32lWox3FhrzK6+hFG9nB9eP0xWN1E/+s1s8EQn0bIPq63rBH/OK03GdWG1beS1bXf8Ag8eD5fsH8V76brN3tO1/y+TOqaLkO8Bfae7NZ3GQz2xQXq5ZLt+DcjnyGLexNn45xWdwqPbb/wAPmaBwZ0V+zQCMnLFizbec4H6AVslg5N1cyuKm/IbVkrivgr6Fa+7Q/LWgGlAUzjK4NSXMSXNr5N7ZtysDDe2NrxHpDAbjz7NxNAV/gzxdiVC06NBbSvFdRWwLJNbXI/8ANCuvmRkDGBtxq+aV2gamKAKAKAVcJtAQ30DW0+tybFSQjFSdUhhtG8ZG4/qBQGY6Z4FXy3DLGcyXsnJG4jBWO0sYgCIkGco7AAdBCAZyxNAa9awBEVASQoAyxyxxzsTvY7yecmgOtAL9M+bH/Hi+YKAYUBknG36ZH7uvzJaA0ngz6Hbe7xfLWgGVAFAFAFAFAFAFAeDEu/A/AUB6IoAAoD7QBQBQBQBQBQHl0B3gH2jNAcG0fEd8Sf7V7qA8jRkP+Un+0UB0SzjG6NB7FAoDvQBQBQFe4L6XtxZWoNxCCLeH/ET/AC19dAM/DNt1iHtE76APDNt1iHtE76APDNt1iHtE76APDNt1iHtE76APDNt1iHtE76APDNt1iHtE76APDNt1iHtE76APDNt1iHtE76APDNt1iHtE76APDNt1iHtE76Ah6S0lC/JKk0bsZ4sBXUk4cE7AaAdUBknG36ZH7uvzJaAvHBzT1qLS3BuoARBECDLGCCI1yDtoBj4wWnW7fto++gDxgtOt2/bR99AHjBadbt+2j76APGC063b9tH30AeMFp1u37aPvoA8YLTrdv20ffQB4wWnW7fto++gDxgtOt2/bR99AHjBadbt+2j76APGC063b9tH30AeMFp1u37aPvoA8YLTrdv20ffQB4wWnW7fto++gDxgtOt2/bR99AHjBadbt+2j76APGC063b9tH30AeMFp1u37aPvoA8YLTrdv20ffQB4wWnW7fto++gDxgtOt2/bR99AHjBadbt+2j76APGC063b9tH30AeMFp1u37aPvoDx4csus23axd9AHhyy6zbdrF30AeHLLrNt2sXfQB4csus23axd9AHhyy6zbdrF30AeHLLrNt2sXfQB4csus23axd9AHhyy6zbdrF30AeHLLrNt2sXfQB4csus23axd9AHhyy6zbdrF30B9GnbPrNt2sXfQHrxgtOt2/bR99AZXxqaTge7jKTROOQUZV0IzykmzYaA//Z"
+                alt="Khoá học Tiếng Hàn cơ bản"
+              />
+            </div>
+            <div class="course-info">
+              <h3>Học Tiếng Hàn Không Khó</h3>
+              <p>
+                Nhận biết được cách sử dụng và giao tiếp cơ bản trong cuộc sống
+              </p>
+              <div class="course-meta">
+                <span class="price"> Miễn phí </span>
+              </div>
+              <a href="https://app.memrise.com/immerse" class="register-btn"
+                >Đăng ký ngay</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

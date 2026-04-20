@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hướng nghiệp 360</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: url("https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80")
+          no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 20, 40, 0.85);
+        z-index: -1;
+      }
+
+      /* Navigation */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background-color: rgba(0, 30, 60, 0.9);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #4fc3f7;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        position: relative;
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding-bottom: 5px;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: #4fc3f7;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a.active {
+        color: #4fc3f7;
+      }
+
+      .nav-links a.active::after {
+        width: 100%;
+        background-color: #4fc3f7;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 20px;
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+      }
+
+      .hero-title {
+        font-size: 2.8rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      .platform-switch {
+        text-align: center;
+        margin: 20px 0 30px;
+      }
+      .platform-btn {
+        display: inline-flex;
+        align-items: center;
+        background: #f0f0f0;
+        border-radius: 30px;
+        padding: 5px;
+      }
+      .platform-btn a {
+        display: block;
+        color: #2c3e50;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 20px;
+        transition: all 0.3s;
+      }
+      .platform-btn a.active {
+        color: white;
+        background-color: #4fc3f7;
+      }
+
+      /* Main Content */
+      .main-container {
+        max-width: 1200px;
+        margin: 0 auto 30px;
+        padding: 0 20px;
+      }
+      .page-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: white;
+        text-align: center;
+      }
+
+      /* Video Player */
+      .video-main {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .video-player {
+        width: 100%;
+        height: 500px;
+        margin-bottom: 15px;
+      }
+      .video-player iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 8px;
+      }
+      .video-info {
+        padding: 15px;
+      }
+      .video-info-title {
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+      .video-info-meta {
+        display: flex;
+        gap: 15px;
+        color: #666;
+        margin-bottom: 15px;
+      }
+      /* Phần tài khoản */
+      .account-section {
+        position: relative;
+      }
+
+      .account-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .account-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .account-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #4fc3f7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .account-dropdown {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        width: 220px;
+        overflow: hidden;
+        display: none;
+        z-index: 100;
+      }
+
+      .account-section:hover .account-dropdown {
+        display: block;
+      }
+
+      .account-dropdown a {
+        display: block;
+        padding: 12px 20px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .account-dropdown a:hover {
+        background: #f5f5f5;
+        color: #4fc3f7;
+      }
+
+      .account-dropdown a i {
+        margin-right: 10px;
+        color: #666;
+      }
+
+      /* Video Grid */
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .video-item {
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+        cursor: pointer;
+      }
+      .video-item:hover {
+        transform: translateY(-5px);
+      }
+      .video-thumbnail {
+        position: relative;
+        height: 150px;
+        overflow: hidden;
+      }
+      .video-thumbnail iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+      .video-title {
+        padding: 15px;
+        font-weight: bold;
+        color: #333;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">HUONGNGHIEP 360</div>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Trang chủ</a>
+        <a href="{{ url_for('dashboard') }}">Giới Thiệu</a>
+        <a href="{{ url_for('career_guidance1') }}">Định hướng nghề nghiệp</a>
+        <a href="{{ url_for('video') }}" class="active">Video hướng nghiệp</a>
+        <a href="{{ url_for('course') }}">Khoá học hướng nghiệp</a>
+
+        <!-- Phần tài khoản -->
+        <div class="account-section">
+          <div class="account-btn">
+            <div class="account-icon">
+              <i class="fas fa-user" style="color: white; font-size: 12px"></i>
+            </div>
+            <span>Tài khoản</span>
+          </div>
+          <div class="account-dropdown">
+            <a href="{{ url_for('register') }}"
+              ><i class="fas fa-user-plus"></i> Đăng ký tài khoản mới
+            </a>
+            <a href="{{ url_for('index') }}"
+              ><i class="fas fa-sign-out-alt"></i> Đăng xuất</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-container">
+      <h2 class="page-title">🎥 Video Hướng Nghiệp</h2>
+
+      <!-- Platform Switch -->
+      <div class="platform-switch">
+        <div class="platform-btn">
+          <a href="#" class="active" onclick="showPlatform('tiktok')">TikTok</a>
+          <a href="#" onclick="showPlatform('youtube')">YouTube</a>
+        </div>
+      </div>
+
+      <!-- TikTok Videos -->
+      <div id="tiktok-videos">
+        <div class="video-main">
+          <div class="video-player">
+            <iframe
+              src="https://www.tiktok.com/embed/v2/7379951971123449104"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-info">
+            <h3 class="video-info-title">Tổ chức hướng nghiệp mùa hè</h3>
+            <div class="video-info-meta">
+              <span>@scout2015</span>
+              <span>25.8K lượt xem</span>
+              <span>3-4 ngày trước</span>
+            </div>
+            <p>
+              Các hoạt động hướng nghiệp thú vị trong mùa hè này dành cho học
+              sinh THPT
+            </p>
+          </div>
+        </div>
+
+        <div class="video-grid">
+          <!-- TikTok Video 1-10 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('7379951971123449104', 'Tổ chức hướng nghiệp mùa hè', '@scout2015', '25.8K', '3-4 ngày', 'Các hoạt động hướng nghiệp thú vị trong mùa hè', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/7379951971123449104"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Tổ chức hướng nghiệp mùa hè</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('7283476099596569858', 'Tư vấn hướng nghiệp', '@tiktokvn.education', '126K', '2024-11-12', 'Chuyên gia tư vấn hướng nghiệp chia sẻ bí quyết', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/7283476099596569858"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Tư vấn hướng nghiệp</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('7303093552010087681', 'Tìm điểm mạnh nghề nghiệp', '@giaoducnghe', '17K', '4 ngày', 'Nhận biết điểm mạnh ứng dụng vào nghề nghiệp', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/7303093552010087681"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Tìm điểm mạnh nghề nghiệp</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('7482061643405348114', 'Dược sĩ Tiến hướng nghiệp', '@duocsitien_official', '35.7K', '6 ngày', 'Chia sẻ về ngành Dược và cơ hội nghề nghiệp', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/7482061643405348114"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Dược sĩ Tiến hướng nghiệp</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('6988130722833812250', 'Playlist chọn nghề', '@edu.tiktok', '100K', '1 tuần', 'Tổng hợp video hướng dẫn chọn ngành nghề', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/6988130722833812250"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Playlist chọn nghề</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_6', 'Kỹ năng phỏng vấn xin việc', '@careercoach', '45K', '5 ngày', 'Chuẩn bị tốt cho buổi phỏng vấn quan trọng', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_6"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Kỹ năng phỏng vấn xin việc</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_7', 'Ngành IT có gì hot?', '@techcareer', '88K', '2 tuần', 'Cơ hội và thách thức trong ngành CNTT', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_7"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Ngành IT có gì hot?</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_8', 'Học nghề hay đại học?', '@tuvanhuongnghiep', '52K', '1 tuần', 'So sánh lợi ích của hai con đường', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_8"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Học nghề hay đại học?</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_9', 'Nghề Marketing hiện đại', '@marketingpro', '76K', '3 ngày', 'Xu hướng marketing trong thời đại số', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_9"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Nghề Marketing hiện đại</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_10', 'Trải nghiệm ngành Y', '@bacsinon', '120K', '1 tháng', 'Một ngày làm việc của sinh viên Y khoa', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_10"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Trải nghiệm ngành Y</div>
+          </div>
+
+          <!-- TikTok Video 11-20 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_11', 'Nghề thiết kế đồ họa', '@designertips', '64K', '2 tuần', 'Công việc sáng tạo trong ngành thiết kế', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_11"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Nghề thiết kế đồ họa</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_12', 'Kinh doanh online 101', '@startupviet', '95K', '5 ngày', 'Bắt đầu kinh doanh online với số vốn nhỏ', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_12"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Kinh doanh online 101</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_13', 'Ngôn ngữ lập trình hot', '@coderlife', '110K', '3 tuần', 'Top ngôn ngữ lập trình nên học 2024', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_13"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Ngôn ngữ lập trình hot</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_14', 'Nghề giáo viên thời 4.0', '@giaovientre', '43K', '1 tuần', 'Thay đổi trong phương pháp giảng dạy hiện đại', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_14"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Nghề giáo viên thời 4.0</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_15', 'Du học nghề tại Đức', '@duhocnghe', '82K', '2 tuần', 'Cơ hội và điều kiện du học nghề Đức', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_15"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Du học nghề tại Đức</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_16', 'Nghề đầu bếp chuyên nghiệp', '@dauthepviet', '57K', '4 ngày', 'Hành trình trở thành đầu bếp chuyên nghiệp', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_16"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Nghề đầu bếp chuyên nghiệp</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_17', 'Content Creator là gì?', '@contentcreator', '135K', '1 tháng', 'Công việc sáng tạo nội dung trên MXH', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_17"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Content Creator là gì?</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_18', 'Nghề phiên dịch viên', '@ngoaingupro', '39K', '1 tuần', 'Cơ hội nghề nghiệp với ngoại ngữ', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_18"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Nghề phiên dịch viên</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_19', 'Kỹ sư xây dựng làm gì?', '@xaydungviet', '68K', '2 tuần', 'Công việc thực tế của kỹ sư xây dựng', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_19"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Kỹ sư xây dựng làm gì?</div>
+          </div>
+
+          <div
+            class="video-item"
+            onclick="loadVideo('VIDEO_ID_20', 'Nghề quản trị khách sạn', '@hospitalitycareer', '72K', '5 ngày', 'Cơ hội trong ngành dịch vụ khách sạn', 'tiktok')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.tiktok.com/embed/v2/VIDEO_ID_20"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Nghề quản trị khách sạn</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Videos (Hidden) -->
+      <div id="youtube-videos" class="hidden">
+        <div class="video-main">
+          <div class="video-player">
+            <iframe
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-info">
+            <h3 class="video-info-title">Hướng nghiệp cùng chuyên gia</h3>
+            <div class="video-info-meta">
+              <span>Career Guide</span>
+              <span>125K lượt xem</span>
+              <span>2 tuần trước</span>
+            </div>
+            <p>Chuyên gia chia sẻ về xu hướng nghề nghiệp năm 2024</p>
+          </div>
+        </div>
+
+        <div class="video-grid">
+          <!-- Video 1 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('yawevMaU8eQ', 'Hướng nghiệp cùng Coach Mai Anh', 'Coach Mai Anh', '125K', '2 tuần', 'Chuyên gia chia sẻ về xu hướng nghề nghiệp', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/yawevMaU8eQ"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Hướng nghiệp cùng Coach Mai Anh</div>
+          </div>
+
+          <!-- Video 2 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('xGX6UAUkdcI', 'Livestream hướng nghiệp trực tiếp', 'Career Live', '250K', '1 tháng', 'Tư vấn hướng nghiệp trực tuyến', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/xGX6UAUkdcI"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Livestream hướng nghiệp trực tiếp</div>
+          </div>
+
+          <!-- Video 3 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('zYBBMPh1ktc', 'Chia sẻ kinh nghiệm hướng nghiệp', 'Đức Anh Nguyễn', '180K', '3 tuần', 'Các bước lựa chọn nghề nghiệp phù hợp', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/zYBBMPh1ktc"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Chia sẻ kinh nghiệm hướng nghiệp</div>
+          </div>
+
+          <!-- Video 4 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('P1M0LNF2r0M', 'Cẩm nang hướng nghiệp toàn diện', 'Nguyên Hí Mắt To', '95K', '2 tuần', 'Hướng dẫn chi tiết về định hướng nghề nghiệp', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/P1M0LNF2r0M"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Cẩm nang hướng nghiệp toàn diện</div>
+          </div>
+
+          <!-- Video 5 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('bxSSbRz2Kjk', 'Kỹ năng phỏng vấn xin việc', 'GiaBin Entertainment', '210K', '1 tháng', 'Bí quyết chinh phục nhà tuyển dụng', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/bxSSbRz2Kjk"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Kỹ năng phỏng vấn xin việc</div>
+          </div>
+
+          <!-- Video 6 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('t9mUHR_KoO8', 'Ngành nghề hot trong tương lai', 'CHILILIFESTYLE', '150K', '3 tuần', 'Dự báo xu hướng nghề nghiệp 5-10 năm tới', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/t9mUHR_KoO8"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Ngành nghề hot trong tương lai</div>
+          </div>
+
+          <!-- Video 7 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('6NeEYXRX2DU', 'Series hướng nghiệp phần 1', 'Nguyên Hí Mắt To', '175K', '2 tháng', 'Series hướng nghiệp toàn diện', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/6NeEYXRX2DU"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Series hướng nghiệp phần 1</div>
+          </div>
+
+          <!-- Video 8 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('HxEN4YED7_I', 'Series hướng nghiệp phần 2', 'Nguyên Hí Mắt To', '120K', '1 tuần', 'Tiếp nối series hướng nghiệp', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/HxEN4YED7_I"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Series hướng nghiệp phần 2</div>
+          </div>
+
+          <!-- Video 9 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('1G8Kf0zdJts', 'Series hướng nghiệp phần 4', 'Nguyên Hí Mắt To', '200K', '3 tuần', 'Kiến thức hướng nghiệp nâng cao', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/1G8Kf0zdJts"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Series hướng nghiệp phần 4</div>
+          </div>
+
+          <!-- Video 10 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('DyjQoZxn5Q0', 'Series hướng nghiệp phần 5', 'Nguyên Hí Mắt To', '95K', '2 tuần', 'Chuyên sâu về các ngành nghề', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/DyjQoZxn5Q0"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Series hướng nghiệp phần 5</div>
+          </div>
+
+          <!-- Video 11 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('nuRUvKhriOE', 'Series hướng nghiệp phần 6', 'Nguyên Hí Mắt To', '85K', '1 tháng', 'Case study hướng nghiệp thực tế', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/nuRUvKhriOE"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Series hướng nghiệp phần 6</div>
+          </div>
+
+          <!-- Video 12 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('ETxFPozlASw', 'Series hướng nghiệp phần 11', 'Nguyên Hí Mắt To', '110K', '3 tuần', 'Tổng kết kiến thức hướng nghiệp', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/ETxFPozlASw"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Series hướng nghiệp phần 11</div>
+          </div>
+
+          <!-- Video 13 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('BERKwAc3qDQ', 'Mẹo hướng nghiệp ngắn', 'Career Shorts', '150K', '2 tuần', 'Mẹo hướng nghiệp trong 60 giây', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/BERKwAc3qDQ"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Mẹo hướng nghiệp ngắn</div>
+          </div>
+
+          <!-- Video 14 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('pnxvjNO8VUA', 'Hướng nghiệp sáng tạo', 'THẾ DÂN - THEDAN', '75K', '1 tuần', 'Góc nhìn mới về hướng nghiệp', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/pnxvjNO8VUA"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Hướng nghiệp sáng tạo</div>
+          </div>
+
+          <!-- Video 15 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('H1WqBQKfzRk', 'Shorts hướng nghiệp', 'Career Tips', '180K', '1 tháng', 'Mẹo nhỏ cho định hướng nghề nghiệp', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/H1WqBQKfzRk"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Shorts hướng nghiệp</div>
+          </div>
+
+          <!-- Video 16 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('1CdY7ZaHaLI', 'Hướng nghiệp cho giới trẻ', 'QuanJP', '95K', '2 tuần', 'Định hướng nghề nghiệp thế hệ Z', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/1CdY7ZaHaLI"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Hướng nghiệp cho giới trẻ</div>
+          </div>
+
+          <!-- Video 17 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('ljfH6bgyPy4', 'Ngành nghề thời đại 4.0', 'FiL - FUNisLife', '120K', '3 tuần', 'Công việc trong cách mạng 4.0', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/ljfH6bgyPy4"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Ngành nghề thời đại 4.0</div>
+          </div>
+
+          <!-- Video 18 -->
+          <div
+            class="video-item"
+            onclick="loadVideo('_77BWAjtnyA', 'Hành trình hướng nghiệp', 'emmanguyen', '85K', '1 tuần', 'Câu chuyện hướng nghiệp cá nhân', 'youtube')"
+          >
+            <div class="video-thumbnail">
+              <iframe
+                src="https://www.youtube.com/embed/_77BWAjtnyA"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-title">Hành trình hướng nghiệp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Chuyển đổi nền tảng video
+      function showPlatform(platform) {
+        // Cập nhật nút active
+        document.querySelectorAll(".platform-btn a").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.target.classList.add("active");
+
+        // Ẩn/hiển thị nền tảng video
+        document
+          .getElementById("tiktok-videos")
+          .classList.toggle("hidden", platform !== "tiktok");
+        document
+          .getElementById("youtube-videos")
+          .classList.toggle("hidden", platform !== "youtube");
+      }
+
+      // Tải video lên player lớn
+      function loadVideo(id, title, author, views, date, desc, platform) {
+        const player = document.querySelector(".video-player iframe");
+
+        if (platform === "tiktok") {
+          player.src = `https://www.tiktok.com/embed/v2/${id}`;
+        } else {
+          player.src = `https://www.youtube.com/embed/${id}`;
+        }
+
+        document.querySelector(".video-info-title").textContent = title;
+        document.querySelector(
+          ".video-info-meta"
+        ).innerHTML = `<span>${author}</span><span>${views} lượt xem</span><span>${date}</span>`;
+        document.querySelector(".video-info p").textContent = desc;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang Chủ với Hình Ảnh</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial", sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+      }
+
+      /* Navbar styles */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #4fc3f7;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .nav-links a:hover {
+        color: #4fc3f7;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #4fc3f7;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a.active {
+        color: #4fc3f7;
+      }
+
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .account-section {
+        position: relative;
+      }
+
+      .account-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .account-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .account-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #4fc3f7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .account-dropdown {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        width: 220px;
+        overflow: hidden;
+        display: none;
+        z-index: 100;
+      }
+
+      .account-section:hover .account-dropdown {
+        display: block;
+      }
+
+      .account-dropdown a {
+        display: block;
+        padding: 12px 20px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .account-dropdown a:hover {
+        background: #f5f5f5;
+        color: #4fc3f7;
+      }
+
+      .account-dropdown a i {
+        margin-right: 10px;
+        color: #666;
+      }
+
+      /* Main content styles */
+      .container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #001f3f;
+        font-size: 2.5rem;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(to right, #4fc3f7, #001f3f);
+      }
+
+      .image-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .image-card {
+        width: 350px;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        position: relative;
+      }
+
+      .image-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-image-container {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .card-image {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        transition:
+          transform 0.5s ease,
+          opacity 0.3s ease;
+        opacity: 0.9;
+      }
+
+      .image-card:hover .card-image {
+        transform: scale(1.05);
+        opacity: 0.8;
+      }
+
+      .card-image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 30, 60, 0.1),
+          rgba(0, 30, 60, 0.4)
+        );
+      }
+
+      .card-content {
+        padding: 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .card-title {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #001f3f;
+      }
+
+      .card-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .card-button {
+        display: inline-block;
+        padding: 8px 16px;
+        background: linear-gradient(to right, #4fc3f7, #3da8d8);
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+      }
+
+      .card-button:hover {
+        background: linear-gradient(to right, #3da8d8, #2d8bbf);
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      .footer {
+        background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin: 20px 0;
+      }
+
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: #4fc3f7;
+      }
+
+      .social-icons {
+        margin: 20px 0;
+      }
+
+      .social-icons a {
+        color: white;
+        margin: 0 10px;
+        font-size: 20px;
+        transition: color 0.3s;
+      }
+
+      .social-icons a:hover {
+        color: #4fc3f7;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">HUONGNGHIEP 360</div>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Trang chủ</a>
+        <a href="{{ url_for('dashboard') }}">Giới Thiệu</a>
+        <a href="{{ url_for('career_guidance1') }}" class="active"
+          >Định hướng nghề nghiệp</a
+        >
+        <a href="{{ url_for('video') }}">Video hướng nghiệp</a>
+        <a href="{{ url_for('course') }}">Khoá học hướng nghiệp</a>
+
+        <!-- Phần tài khoản -->
+        <div class="account-section">
+          <div class="account-btn">
+            <div class="account-icon">
+              <i class="fas fa-user" style="color: white; font-size: 12px"></i>
+            </div>
+            <span>Tài khoản</span>
+          </div>
+          <div class="account-dropdown">
+            <a href="{{ url_for('register') }}"
+              ><i class="fas fa-user-plus"></i> Đăng ký tài khoản mới
+            </a>
+            <a href="{{ url_for('index') }}"
+              ><i class="fas fa-sign-out-alt"></i> Đăng xuất</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container">
+      <h1 class="section-title">Dịch Vụ Của Chúng Tôi</h1>
+
+      <div class="image-grid">
+        <!-- Card 1 -->
+        <a href="{{ url_for('career_guidance') }}" class="image-card">
+          <div class="card-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+              alt="MBTI Test"
+              class="card-image"
+            />
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Trắc nghiệm MBTI</h3>
+            <p class="card-description">
+              Khám phá tính cách và nghề nghiệp phù hợp thông qua bài kiểm tra
+              MBTI chuẩn quốc tế. Hiểu rõ bản thân để chọn ngành nghề phù hợp
+              nhất với bạn.
+            </p>
+            <div class="card-button">Xem chi tiết</div>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="{{url_for('career_guidance2') }}" class="image-card">
+          <div class="card-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+              alt="Quick Test"
+              class="card-image"
+            />
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Quick Test</h3>
+            <p class="card-description">
+              Bài kiểm tra nhanh giúp bạn xác định xu hướng nghề nghiệp trong 10
+              phút. Phù hợp cho những ai muốn có kết quả nhanh chóng để tham
+              khảo.
+            </p>
+            <div class="card-button">Xem chi tiết</div>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="{{ url_for('cv') }}" class="image-card">
+          <div class="card-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+              alt="CV Review"
+              class="card-image"
+            />
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Đánh giá CV</h3>
+            <p class="card-description">
+              Tải lên CV của bạn để nhận đánh giá chi tiết từ chuyên gia. Chúng
+              tôi sẽ giúp bạn cải thiện CV để tăng cơ hội thành công trong sự
+              nghiệp.
+            </p>
+            <div class="card-button">Xem chi tiết</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <h2>HUONGNGHIEP 360</h2>
+        <div class="footer-links">
+          <a href="{{ url_for('index') }}">Trang chủ</a>
+          <a href="{{ url_for('dashboard') }}">Giới thiệu</a>
+          <a href="{{ url_for('career_guidance1') }}">Định hướng nghề nghiệp</a>
+          <a href="{{ url_for('video') }}">Video</a>
+          <a href="{{ url_for('course') }}">Khóa học</a>
+        </div>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/profile.php?id=100091549404884"
+            ><i class="fab fa-facebook"></i
+          ></a>
+        </div>
+        <p>&copy; 2025 HUONGNGHIEP 360. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trắc nghiệm Holland - HUONGNGHIEP 360</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --realistic-color: #ff6b6b;
+        --investigative-color: #4ecdc4;
+        --artistic-color: #ffd166;
+        --social-color: #06d6a0;
+        --enterprising-color: #118ab2;
+        --conventional-color: #073b4c;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .test-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      .header-section {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .header-section h1 {
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .header-section p {
+        color: #666;
+        font-size: 1.1rem;
+      }
+
+      .progress-section {
+        margin-bottom: 30px;
+      }
+
+      .progress-bar {
+        height: 12px;
+        border-radius: 6px;
+        background: #f0f0f0;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #4ecdc4, #118ab2);
+        width: 0%;
+        transition: width 0.5s ease;
+        border-radius: 6px;
+      }
+
+      .question-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .question-card.active {
+        border-color: #4ecdc4;
+        background: white;
+        box-shadow: 0 5px 15px rgba(78, 205, 196, 0.2);
+      }
+
+      .question-number {
+        display: inline-block;
+        background: #4ecdc4;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 35px;
+        font-weight: bold;
+        margin-right: 15px;
+      }
+
+      .question-text {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+      }
+
+      .option-btn {
+        padding: 15px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: left;
+        font-size: 1rem;
+      }
+
+      .option-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .option-btn.selected {
+        border-color: #4ecdc4;
+        background: #e8f8f7;
+        color: #333;
+      }
+
+      .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 30px 0;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      .result-section {
+        display: none;
+        margin-top: 40px;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-card {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .holland-type {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .type-badge {
+        display: inline-block;
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: white;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .type-description {
+        font-size: 1.1rem;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .score-bars {
+        margin: 30px 0;
+      }
+
+      .score-item {
+        margin-bottom: 15px;
+      }
+
+      .score-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-weight: 500;
+      }
+
+      .score-bar-bg {
+        height: 20px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .score-bar-fill {
+        height: 100%;
+        border-radius: 10px;
+        width: 0%;
+        transition: width 1s ease;
+      }
+
+      .career-suggestions {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 30px;
+        border-left: 5px solid #118ab2;
+      }
+
+      .career-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .career-item {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #4ecdc4;
+      }
+
+      .restart-btn {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .restart-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(255, 107, 107, 0.3);
+      }
+
+      .nav-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .test-container {
+          padding: 20px;
+        }
+
+        .options-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="test-container">
+      <!-- Header Section -->
+      <div class="header-section">
+        <h1><i class="fas fa-search"></i> TRẮC NGHIỆM HOLLAND</h1>
+        <p>
+          Khám phá nhóm tính cách nghề nghiệp của bạn với mô hình 6 nhóm Holland
+        </p>
+      </div>
+
+      <!-- Progress Section -->
+      <div class="progress-section">
+        <div class="d-flex justify-content-between mb-2">
+          <span>Tiến độ: <span id="currentQuestion">1</span>/42</span>
+          <span id="progressPercent">2%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer"></div>
+
+      <!-- Navigation Buttons -->
+      <div class="nav-buttons">
+        <button
+          id="prevBtn"
+          class="btn btn-outline-secondary"
+          onclick="prevQuestion()"
+          disabled
+        >
+          <i class="fas fa-arrow-left"></i> Câu trước
+        </button>
+        <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">
+          Câu tiếp theo <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="action-buttons">
+        <button
+          id="submitBtn"
+          class="btn-primary"
+          onclick="calculateResults()"
+          style="display: none"
+        >
+          <i class="fas fa-chart-bar"></i> XEM KẾT QUẢ
+        </button>
+        <button class="restart-btn" onclick="restartTest()">
+          <i class="fas fa-redo"></i> Làm lại từ đầu
+        </button>
+      </div>
+
+      <!-- Results Section -->
+      <div class="result-section" id="resultSection">
+        <div class="result-card">
+          <div class="holland-type" id="hollandTypeResult">
+            <!-- Kết quả sẽ được hiển thị ở đây -->
+          </div>
+
+          <div class="score-bars" id="scoreBars">
+            <!-- Biểu đồ điểm sẽ được hiển thị ở đây -->
+          </div>
+
+          <div class="career-suggestions">
+            <h4><i class="fas fa-briefcase"></i> NGHỀ NGHIỆP PHÙ HỢP</h4>
+            <div class="career-list" id="careerList">
+              <!-- Danh sách nghề sẽ được hiển thị ở đây -->
+            </div>
+          </div>
+
+          <div class="action-buttons mt-4">
+            <button class="btn btn-success" onclick="saveResults()">
+              <i class="fas fa-save"></i> Lưu kết quả
+            </button>
+            <button class="restart-btn" onclick="restartTest()">
+              <i class="fas fa-redo"></i> Làm lại bài test
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Dữ liệu câu hỏi Holland
+      const hollandQuestions = [
+        // Realistic (R) - 7 câu
+        { id: 1, text: "Bạn thích làm việc với công cụ, máy móc?", type: "R" },
+        { id: 2, text: "Bạn giỏi sửa chữa các đồ vật bị hỏng?", type: "R" },
+        {
+          id: 3,
+          text: "Bạn thích làm việc ngoài trời hơn trong văn phòng?",
+          type: "R",
+        },
+        { id: 4, text: "Bạn thích các hoạt động thể chất?", type: "R" },
+        {
+          id: 5,
+          text: "Bạn có khả năng quan sát tốt các chi tiết nhỏ?",
+          type: "R",
+        },
+        { id: 6, text: "Bạn thích xây dựng, lắp ráp các vật dụng?", type: "R" },
+        { id: 7, text: "Bạn giỏi làm việc với bản vẽ kỹ thuật?", type: "R" },
+
+        // Investigative (I) - 7 câu
+        {
+          id: 8,
+          text: "Bạn thích nghiên cứu, tìm hiểu nguyên lý hoạt động?",
+          type: "I",
+        },
+        { id: 9, text: "Bạn thích giải quyết các vấn đề phức tạp?", type: "I" },
+        { id: 10, text: "Bạn thích làm việc độc lập?", type: "I" },
+        { id: 11, text: "Bạn có khả năng phân tích logic tốt?", type: "I" },
+        { id: 12, text: "Bạn thích đọc sách khoa học?", type: "I" },
+        { id: 13, text: "Bạn thích thử nghiệm, nghiên cứu?", type: "I" },
+        {
+          id: 14,
+          text: "Bạn có tính tò mò, muốn khám phá cái mới?",
+          type: "I",
+        },
+
+        // Artistic (A) - 7 câu
+        {
+          id: 15,
+          text: "Bạn thích vẽ, hát, nhảy hoặc chơi nhạc cụ?",
+          type: "A",
+        },
+        {
+          id: 16,
+          text: "Bạn có óc sáng tạo và trí tưởng tượng phong phú?",
+          type: "A",
+        },
+        {
+          id: 17,
+          text: "Bạn thích thể hiện cảm xúc qua nghệ thuật?",
+          type: "A",
+        },
+        { id: 18, text: "Bạn nhạy cảm với màu sắc, hình dạng?", type: "A" },
+        {
+          id: 19,
+          text: "Bạn thích làm việc trong môi trường tự do, không gò bó?",
+          type: "A",
+        },
+        { id: 20, text: "Bạn giỏi viết lách, diễn đạt ý tưởng?", type: "A" },
+        { id: 21, text: "Bạn thích thiết kế, trang trí?", type: "A" },
+
+        // Social (S) - 7 câu
+        { id: 22, text: "Bạn thích giúp đỡ người khác?", type: "S" },
+        {
+          id: 23,
+          text: "Bạn có khả năng thấu hiểu cảm xúc của người khác?",
+          type: "S",
+        },
+        { id: 24, text: "Bạn thích làm việc với mọi người?", type: "S" },
+        { id: 25, text: "Bạn giỏi lắng nghe và tư vấn?", type: "S" },
+        {
+          id: 26,
+          text: "Bạn thích dạy học hoặc hướng dẫn người khác?",
+          type: "S",
+        },
+        { id: 27, text: "Bạn có khả năng làm việc nhóm tốt?", type: "S" },
+        { id: 28, text: "Bạn thích các hoạt động cộng đồng?", type: "S" },
+
+        // Enterprising (E) - 7 câu
+        { id: 29, text: "Bạn thích lãnh đạo, quản lý?", type: "E" },
+        { id: 30, text: "Bạn có khả năng thuyết phục người khác?", type: "E" },
+        { id: 31, text: "Bạn thích kinh doanh, buôn bán?", type: "E" },
+        { id: 32, text: "Bạn thích mạo hiểm, chấp nhận rủi ro?", type: "E" },
+        { id: 33, text: "Bạn có khả năng tổ chức sự kiện?", type: "E" },
+        { id: 34, text: "Bạn thích cạnh tranh và đạt thành tích?", type: "E" },
+        { id: 35, text: "Bạn có tinh thần khởi nghiệp?", type: "E" },
+
+        // Conventional (C) - 7 câu
+        { id: 36, text: "Bạn thích làm việc với số liệu, sổ sách?", type: "C" },
+        { id: 37, text: "Bạn có tính tỉ mỉ, cẩn thận?", type: "C" },
+        {
+          id: 38,
+          text: "Bạn thích làm việc theo quy trình rõ ràng?",
+          type: "C",
+        },
+        { id: 39, text: "Bạn giỏi sắp xếp, tổ chức công việc?", type: "C" },
+        { id: 40, text: "Bạn thích môi trường làm việc ổn định?", type: "C" },
+        {
+          id: 41,
+          text: "Bạn có khả năng làm việc với máy tính tốt?",
+          type: "C",
+        },
+        {
+          id: 42,
+          text: "Bạn thích các công việc hành chính, văn phòng?",
+          type: "C",
+        },
+      ];
+
+      // Dữ liệu nghề nghiệp cho từng nhóm
+      const careerData = {
+        R: {
+          name: "Thực tế (Realistic)",
+          color: "#FF6B6B",
+          description:
+            "Thích làm việc với công cụ, máy móc, vật thể; thiên về kỹ thuật, thể chất, thực hành.",
+          careers: [
+            "Kỹ sư cơ khí",
+            "Thợ điện",
+            "Kỹ sư xây dựng",
+            "Nhà nghiên cứu nông nghiệp",
+            "Phi công",
+            "Kỹ thuật viên",
+            "Thợ sửa chữa ô tô",
+            "Kiến trúc sư",
+            "Nhà địa chất",
+          ],
+        },
+        I: {
+          name: "Nghiên cứu (Investigative)",
+          color: "#4ECDC4",
+          description:
+            "Thích quan sát, học hỏi, điều tra, phân tích; thiên về tư duy logic, nghiên cứu.",
+          careers: [
+            "Nhà khoa học",
+            "Bác sĩ",
+            "Kỹ sư phần mềm",
+            "Nhà toán học",
+            "Nhà nghiên cứu",
+            "Dược sĩ",
+            "Nhà phân tích dữ liệu",
+            "Kỹ sư hóa học",
+            "Nhà tâm lý học",
+          ],
+        },
+        A: {
+          name: "Nghệ thuật (Artistic)",
+          color: "#FFD166",
+          description:
+            "Thích sáng tạo, biểu đạt cảm xúc; thiên về nghệ thuật, âm nhạc, văn chương.",
+          careers: [
+            "Nhạc sĩ",
+            "Họa sĩ",
+            "Nhà văn",
+            "Diễn viên",
+            "Nhà thiết kế đồ họa",
+            "Kiến trúc sư nội thất",
+            "Nhiếp ảnh gia",
+            "Biên tập viên",
+            "Đạo diễn",
+          ],
+        },
+        S: {
+          name: "Xã hội (Social)",
+          color: "#06D6A0",
+          description:
+            "Thích giúp đỡ, dạy dỗ, chăm sóc người khác; thiên về giao tiếp, hỗ trợ.",
+          careers: [
+            "Giáo viên",
+            "Bác sĩ tâm lý",
+            "Nhân viên xã hội",
+            "Huấn luyện viên",
+            "Tư vấn viên",
+            "Y tá",
+            "Chuyên gia nhân sự",
+            "Nhà trị liệu",
+            "Công tác xã hội",
+          ],
+        },
+        E: {
+          name: "Quản lý (Enterprising)",
+          color: "#118AB2",
+          description:
+            "Thích lãnh đạo, thuyết phục, kinh doanh; thiên về quản lý, bán hàng, chính trị.",
+          careers: [
+            "Doanh nhân",
+            "Quản lý dự án",
+            "Luật sư",
+            "Giám đốc điều hành",
+            "Chuyên gia marketing",
+            "Nhân viên bất động sản",
+            "Chính trị gia",
+            "Nhà tổ chức sự kiện",
+          ],
+        },
+        C: {
+          name: "Nghiệp vụ (Conventional)",
+          color: "#073B4C",
+          description:
+            "Thích làm việc với số liệu, văn bản; thiên về tổ chức, quy trình, chi tiết.",
+          careers: [
+            "Kế toán",
+            "Thư ký",
+            "Nhân viên ngân hàng",
+            "Chuyên viên phân tích tài chính",
+            "Nhân viên hành chính",
+            "Kiểm toán viên",
+            "Nhân viên thư viện",
+            "Chuyên viên nhân sự",
+          ],
+        },
+      };
+
+      // Biến toàn cục
+      let currentQuestion = 0;
+      let answers = {};
+      let scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+
+      // Khởi tạo bài test
+      function initializeTest() {
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+
+        hollandQuestions.forEach((question, index) => {
+          const questionHTML = `
+                    <div class="question-card" id="question-${question.id}" style="display: ${index === 0 ? "block" : "none"}">
+                        <div class="question-number">${question.id}</div>
+                        <div class="question-text">${question.text}</div>
+                        <div class="options-grid">
+                            <button class="option-btn" onclick="selectAnswer(${question.id}, 0)">
+                                <i class="fas fa-times-circle"></i> Hoàn toàn không đúng
+                            </button>
+                            <button class="option-btn" onclick="selectAnswer(${question.id}, 1)">
+                                <i class="fas fa-times"></i> Không đúng
+                            </button>
+                            <button class="option-btn" onclick="selectAnswer(${question.id}, 2)">
+                                <i class="fas fa-minus"></i> Trung bình
+                            </button>
+                            <button class="option-btn" onclick="selectAnswer(${question.id}, 3)">
+                                <i class="fas fa-check"></i> Đúng
+                            </button>
+                            <button class="option-btn" onclick="selectAnswer(${question.id}, 4)">
+                                <i class="fas fa-check-double"></i> Rất đúng
+                            </button>
+                        </div>
+                    </div>
+                `;
+          container.innerHTML += questionHTML;
+        });
+
+        updateProgress();
+        updateNavigationButtons();
+      }
+
+      // Chọn đáp án
+      function selectAnswer(questionId, value) {
+        answers[questionId] = value;
+
+        // Cập nhật giao diện nút được chọn
+        const questionDiv = document.getElementById(`question-${questionId}`);
+        const buttons = questionDiv.querySelectorAll(".option-btn");
+        buttons.forEach((btn, index) => {
+          if (index === value) {
+            btn.classList.add("selected");
+          } else {
+            btn.classList.remove("selected");
+          }
+        });
+
+        // Tự động chuyển câu sau 0.5s
+        setTimeout(() => {
+          if (currentQuestion < hollandQuestions.length - 1) {
+            nextQuestion();
+          }
+        }, 500);
+      }
+
+      // Chuyển câu tiếp theo
+      function nextQuestion() {
+        if (currentQuestion < hollandQuestions.length - 1) {
+          // Ẩn câu hiện tại
+          document.getElementById(
+            `question-${hollandQuestions[currentQuestion].id}`,
+          ).style.display = "none";
+
+          // Hiển thị câu tiếp theo
+          currentQuestion++;
+          document.getElementById(
+            `question-${hollandQuestions[currentQuestion].id}`,
+          ).style.display = "block";
+
+          updateProgress();
+          updateNavigationButtons();
+        }
+      }
+
+      // Quay lại câu trước
+      function prevQuestion() {
+        if (currentQuestion > 0) {
+          // Ẩn câu hiện tại
+          document.getElementById(
+            `question-${hollandQuestions[currentQuestion].id}`,
+          ).style.display = "none";
+
+          // Hiển thị câu trước
+          currentQuestion--;
+          document.getElementById(
+            `question-${hollandQuestions[currentQuestion].id}`,
+          ).style.display = "block";
+
+          updateProgress();
+          updateNavigationButtons();
+        }
+      }
+
+      // Cập nhật thanh tiến trình
+      function updateProgress() {
+        const progress =
+          ((currentQuestion + 1) / hollandQuestions.length) * 100;
+        document.getElementById("progressFill").style.width = `${progress}%`;
+        document.getElementById("currentQuestion").textContent =
+          currentQuestion + 1;
+        document.getElementById("progressPercent").textContent =
+          `${Math.round(progress)}%`;
+
+        // Hiển thị nút Submit khi đến câu cuối
+        const submitBtn = document.getElementById("submitBtn");
+        if (currentQuestion === hollandQuestions.length - 1) {
+          submitBtn.style.display = "block";
+        } else {
+          submitBtn.style.display = "none";
+        }
+      }
+
+      // Cập nhật nút điều hướng
+      function updateNavigationButtons() {
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        prevBtn.disabled = currentQuestion === 0;
+        nextBtn.disabled = currentQuestion === hollandQuestions.length - 1;
+      }
+
+      // Tính toán kết quả
+      function calculateResults() {
+        // Reset scores
+        scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+
+        // Tính điểm từng nhóm
+        hollandQuestions.forEach((question) => {
+          if (answers[question.id] !== undefined) {
+            scores[question.type] += answers[question.id];
+          }
+        });
+
+        // Tìm nhóm cao nhất
+        let maxScore = 0;
+        let topTypes = [];
+
+        Object.entries(scores).forEach(([type, score]) => {
+          if (score > maxScore) {
+            maxScore = score;
+            topTypes = [type];
+          } else if (score === maxScore) {
+            topTypes.push(type);
+          }
+        });
+
+        // Hiển thị kết quả
+        displayResults(topTypes[0]);
+      }
+
+      // Hiển thị kết quả
+      function displayResults(topType) {
+        const typeData = careerData[topType];
+        const resultSection = document.getElementById("resultSection");
+        const hollandTypeResult = document.getElementById("hollandTypeResult");
+        const scoreBars = document.getElementById("scoreBars");
+        const careerList = document.getElementById("careerList");
+
+        // Hiển thị nhóm Holland
+        hollandTypeResult.innerHTML = `
+                <div class="type-badge" style="background: ${typeData.color}">
+                    ${topType} - ${typeData.name}
+                </div>
+                <p class="type-description">${typeData.description}</p>
+            `;
+
+        // Hiển thị biểu đồ điểm
+        scoreBars.innerHTML =
+          '<h4><i class="fas fa-chart-line"></i> ĐIỂM SỐ CÁC NHÓM</h4>';
+
+        Object.entries(scores).forEach(([type, score]) => {
+          const typeInfo = careerData[type];
+          const maxPossible = 28; // 7 câu * 4 điểm tối đa
+          const percentage = (score / maxPossible) * 100;
+
+          scoreBars.innerHTML += `
+                    <div class="score-item">
+                        <div class="score-label">
+                            <span style="color: ${typeInfo.color}; font-weight: bold">
+                                ${type} - ${typeInfo.name}
+                            </span>
+                            <span>${score}/${maxPossible} điểm</span>
+                        </div>
+                        <div class="score-bar-bg">
+                            <div class="score-bar-fill" 
+                                 style="background: ${typeInfo.color}; width: ${percentage}%">
+                            </div>
+                        </div>
+                    </div>
+                `;
+        });
+
+        // Hiển thị nghề nghiệp
+        careerList.innerHTML = "";
+        typeData.careers.forEach((career) => {
+          careerList.innerHTML += `
+                    <div class="career-item">
+                        <i class="fas fa-briefcase" style="color: ${typeData.color}"></i>
+                        <strong>${career}</strong>
+                    </div>
+                `;
+        });
+
+        // Hiển thị phần kết quả
+        resultSection.style.display = "block";
+
+        // Cuộn đến phần kết quả
+        setTimeout(() => {
+          resultSection.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+
+      // Lưu kết quả
+      function saveResults() {
+        // Lấy nhóm cao nhất
+        let maxScore = 0;
+        let topType = "";
+
+        Object.entries(scores).forEach(([type, score]) => {
+          if (score > maxScore) {
+            maxScore = score;
+            topType = type;
+          }
+        });
+
+        const resultData = {
+          testType: "Holland",
+          topType: topType,
+          typeName: careerData[topType].name,
+          scores: scores,
+          timestamp: new Date().toISOString(),
+        };
+
+        // Lưu vào localStorage (tạm thời)
+        localStorage.setItem("hollandResults", JSON.stringify(resultData));
+
+        alert("Đã lưu kết quả thành công!");
+
+        // Gửi lên server nếu có kết nối
+        if (window.parent && window.parent.saveTestResult) {
+          window.parent.saveTestResult(resultData);
+        }
+      }
+
+      // Làm lại bài test
+      function restartTest() {
+        currentQuestion = 0;
+        answers = {};
+        scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+
+        // Ẩn phần kết quả
+        document.getElementById("resultSection").style.display = "none";
+
+        // Reset giao diện
+        initializeTest();
+
+        // Cuộn lên đầu
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Khởi tạo khi trang load
+      document.addEventListener("DOMContentLoaded", initializeTest);
+    </script>
+  </body>
+</html>
